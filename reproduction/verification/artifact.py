@@ -57,8 +57,8 @@ def check_content(pdf):
     text = rd(["pdftotext", "-layout", str(PDF), "-"]).decode("utf-8")
     flat = " ".join(text.split())
     for key in ["HAIBO LU", "Shanghai Institute of Technology", "GPT-6.3 Astra",
-                "Declaration of AI use", "does not claim independent human verification",
-                "OpenAI Codex also assisted with proof revisions",
+                "Declaration of AI use", "The author takes responsibility for the mathematical conclusions",
+                "reviewing the proofs and reproducibility materials",
                 "Theorem 1.2", "Theorem 1.3", "Corollary 2.3", "Example 2.4"]:
         require(key.lower() in flat.lower(), "PDF text missing " + key)
     require(all(flag not in text for flag in ["??", "\ufffd", "Undefined control sequence"]),

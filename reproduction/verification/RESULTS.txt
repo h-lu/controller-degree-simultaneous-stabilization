@@ -25,7 +25,7 @@ Rational weights and polynomial cancellation through the Cauchy kernel verified.
 Symbolic checks passed (33 zero identities, plus sign and degree tests).
 
 [build.py]
-Output written on main.pdf (33 pages, 561891 bytes).
+Output written on main.pdf (33 pages, 561539 bytes).
 Log flags 0
 
 [artifact.py]
@@ -35,7 +35,7 @@ PDF: 33 numbered A4 pages, minimum word-to-edge distance 68.4 pt, 23 embedded fo
 Links: 276 internal annotations with resolved targets, 16 distinct public URLs matching TeX.
 Cross-check: all 98 label pages, 59 printed equation tags with within-page destinations, and link multiplicities agree.
 Build: zero diagnostic flags. All labeled and cited objects have PDF destinations.
-SHA256 6f2abdc7be3492e35b4750cc3a9d22441f0382ab59ace729dc430e0e5a518460
+SHA256 f07b0f939095b3d967aeaa174b734bebcdf80f623cfe70b94a9f7149d2fadec0
 
 [Ghostscript]
 All pages interpreted without a PDF error.
