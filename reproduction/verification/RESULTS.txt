@@ -1,0 +1,43 @@
+Controller degree at the boundary of simultaneous stabilization
+Offline reproduction. Finite checks and document tests only.
+
+[exact.py]
+Closed disk: 11 specified answers and 3125 paired polynomial tests.
+Properness at e = 0 and e = 1: both distinctions verified.
+Density: 228473290522/10^12 < beta_* < 228473290523/10^12 (outward rational bounds).
+Symmetric pair: degree-2 witness rejected at 2/3, accepted at 3/4.
+Formal reversion and [9/9] Pade solve: both integer arrays regenerated.
+Symmetric pair at 1/3: degree at most 18, all three products strict.
+Product degrees [18, 19, 19], maximum bit lengths (Y,X) = (19, 18).
+Two changes of variable: column identities at 19 points and coefficient cap verified.
+Section 2.5: endpoint conflict and five exact contractions through 1 - 2^-160.
+Proposition 3.2: open products, endpoint zeros and ten signed integer columns.
+Theorem 1.3: (1.1) passes for the trial rows at r = beta = 1/3 with d_2(1) = 0.
+Example 2.4: K = 0 checked at R = 1/(2p) for p = 3,...,8.
+Common denominator: two rational inputs, all six Hermite conditions verified.
+Exact certificate checks passed.
+
+[identities.py]
+Row determinants, projective chord, basis, dilation, and omitted-value derivative verified.
+Laplacian and the dyadic Harnack factor <= 2(1+4t) verified.
+Parabolic displacement, separation of tangent disks, and conjugation verified.
+Rational weights and polynomial cancellation through the Cauchy kernel verified.
+Symbolic checks passed (33 zero identities, plus sign and degree tests).
+
+[build.py]
+Output written on main.pdf (33 pages, 561891 bytes).
+Log flags 0
+
+[artifact.py]
+Source: 11 inputs, 98 labels, 256 references, 20 citations, 13 bibliography entries.
+Abstract: 149 space-delimited tokens. One covering diagram.
+PDF: 33 numbered A4 pages, minimum word-to-edge distance 68.4 pt, 23 embedded font entries.
+Links: 276 internal annotations with resolved targets, 16 distinct public URLs matching TeX.
+Cross-check: all 98 label pages, 59 printed equation tags with within-page destinations, and link multiplicities agree.
+Build: zero diagnostic flags. All labeled and cited objects have PDF destinations.
+SHA256 6f2abdc7be3492e35b4750cc3a9d22441f0382ab59ace729dc430e0e5a518460
+
+[Ghostscript]
+All pages interpreted without a PDF error.
+Byte match with the reference PDF: yes
+All requested checks completed.

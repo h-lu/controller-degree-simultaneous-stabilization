@@ -1,0 +1,318 @@
+\section{A holomorphic displacement of the lift}\label{sec:deformation}
+For the upper bound in Theorem~\ref{thm:sharp} we need extra room
+for approximation near the centers of large weight. Fix an open
+solution for the critical family and let \(\rho=1-\eta\), with
+\(\eta>0\) small. We will move its lift to obtain a solution on a
+domain extending beyond \(\overline{D_\rho}\), with a greater width
+of continuation near those centers. Throughout, we keep the punctures
+in the fiber over the original base point \(z\).
+
+\subsection{Moving the centers with the phase}
+Among the centers of Lemma~\ref{lem:centers} for phase zero we retain
+those with initial weight \(a_j\ge\eta\). For each of them set
+\begin{equation}\label{eq:scales}
+        T_j=(a_j/\eta)^{1/2},\qquad
+        \ell_j=\eta\sqrt{T_j}.
+\end{equation}
+These are finitely many indices, with \(1\le T_j\le C/\sqrt\eta\).
+Fix \(\kappa_0>0\) small enough for Lemma~\ref{lem:centers} and
+consider real \(2\pi\)-periodic \(C^1\) phases with
+\(\|\phi\|_\infty\le\sqrt\eta\) and \(\|\phi'\|_\infty\le\kappa_0\).
+To follow any initial center, vary the phase along \(s\phi\),
+\(0\le s\le1\). The positive lower bound for the angular derivative
+in the proof of Lemma~\ref{lem:centers} bounds the speed of the
+crossing by \(C\|\phi\|_\infty\). Thus the center stays in its original
+chart and continues uniquely to a center \(t_j(\phi)\) displaced by
+\(O(\|\phi\|_\infty)\). Reversing the path shows that every center
+for \(\phi\) arises in this way.
+
+By \eqref{eq:weightchange}, the weights of retained centers remain
+comparable to \(a_j\), since \(\sqrt\eta\log(K/\eta)\to0\).
+For an omitted weight \(a<\eta\), the new weight is bounded by
+\(K(a/K)^{1-C\sqrt\eta}=O(\eta)\).
+We keep \(a_j,T_j,\ell_j\) at their initial values
+in \eqref{eq:scales}, even as the angles move.
+We abbreviate \(t_j=t_j(\phi)\), \(\zeta_j=e^{it_j}\) and
+\(D_j(t)=\ell_j+d(t,t_j)\).
+Define
+\begin{equation}\label{eq:BM}
+ B(t)=\eta+\sum_j\frac{\ell_j^3}{D_j(t)^2},\qquad
+ M_0(t)=\frac1\eta+\sum_j\frac{a_j}{D_j(t)^2},\qquad
+ H(t)=B(t)M_0(t).
+\end{equation}
+The width of continuation will be proportional to \(B\). In
+Proposition~\ref{prop:deform} we bound the logarithmic growth on two
+curves by a constant times \(H\). In Section~\ref{sec:approximation}
+we use the integral of \(M_0=H/B\) over each short arc to choose
+the number of rational factors on that arc.
+
+\begin{lemma}
+Uniformly in these phases,\label{lem:width} \(B\) has bounded Lipschitz constant,
+\(\eta\le B\lesssim\eta^{3/4}\), \(B(t)\lesssim D_j(t)\) for
+every \(j\), and
+\begin{gather}
+ \sum_j\ell_j^2 \lesssim\eta,\qquad
+ \sup_t\sum_j\frac{\ell_j^2}{D_j(t)^2}\lesssim1,\qquad
+ \sup_t\sum_j\frac{\ell_j^2}{D_j(t)}\lesssim\eta^{3/4},
+                                                    \label{eq:widthsum}\\
+ \sup_s\int_{\T} M_0(t)\log\frac{8}{\eta+d(t,s)}\dd m(t)
+                          \lesssim\eta^{-1}.       \label{eq:logcost}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+\textbf{Step 1. Sums over the centers.}
+The new weights are comparable to the initial ones, so
+\eqref{eq:packing} gives \(d(t_j,t_k)\gtrsim\eta T_jT_k\).
+Group the indices by \(T\le T_j<2T\) for powers of two between \(1\)
+and \(C/\sqrt\eta\). Within a group the separation is at least a
+constant times \(\eta T^2\). Thus there are \(O(1/(\eta T^2))\)
+indices in the group and
+\(\sum\ell_j^2\lesssim\sum_T\eta/T\lesssim\eta\).
+For a fixed \(t\), at most one index in all the groups can satisfy
+\(d(t,t_j)<c\eta T_j\) for a sufficiently small fixed \(c>0\),
+since \(T_j+T_k\le2T_jT_k\).
+The exceptional term, if present, contributes at most one to the
+sum with denominator \(D_j^2\). In any group whose nearest center is
+nonexceptional, this center contributes \(O(1/T)\). In every group,
+after the nearest center the ordered distances are bounded below by
+constant multiples of \(k\eta T^2\), \(k\ge1\). These remaining
+centers together contribute \(O(T^{-3})\) per group.
+For the sum with denominator \(D_j\) the nearest point in each group
+contributes \(O(\eta\sqrt T)\) and the others at most
+\(C\eta T^{-1}\log(2/\eta)\) together. Summing the dyadic bounds
+gives \eqref{eq:widthsum}.
+
+\noindent\textbf{Step 2. Bounds for the width.}
+Since \(\ell_j\lesssim\eta^{3/4}\) and \(|D_j'|\le1\) almost
+everywhere, \eqref{eq:widthsum} gives
+\[
+ |B'(t)|\le 2\sum_j\frac{\ell_j^3}{D_j(t)^3}\lesssim 1,\qquad
+ B(t)\le\eta+C\eta^{3/4}\sum_j\frac{\ell_j^2}{D_j(t)^2}
+                                      \lesssim\eta^{3/4}.
+\]
+The finite sum defining \(B\) is absolutely continuous, so the first
+bound gives the uniform Lipschitz estimate. At \(t_k\) the \(k\)-th
+summand equals \(\ell_k\) and no other index can be exceptional.
+Multiplying the nonexceptional estimates \(O(T^{-1}+T^{-3})\)
+by \(C\eta\sqrt T\) and summing gives \(O(\eta)\) for the other terms.
+Thus \(B(t_k)\lesssim\ell_k\), and the Lipschitz estimate yields
+\(B(t)\lesssim D_k(t)\).
+
+\noindent\textbf{Step 3. The logarithmic integral.}
+For \eqref{eq:logcost}, let \(L_s(t)=\log(8/(\eta+d(t,s)))\).
+Its integral is bounded independently of \(s,\eta\).
+We first estimate the contribution from a single center, using
+\begin{equation}\label{eq:logaverage}
+ \int_{\T}\frac{\ell_j L_s(t)}{D_j(t)^2}\dd m(t)
+               \lesssim 1+L_s(t_j).
+\end{equation}
+Indeed, when \(d(t_j,s)\le2\ell_j\), the part within \(4\ell_j\)
+of \(s\) is bounded by the average of the logarithm on that scale
+times a constant, and elsewhere \(L_s\le L_s(t_j)\).
+If \(d(t_j,s)=D>2\ell_j\), the region within \(D/2\) of \(s\)
+contributes at most \(C(\ell_j/D)(1+L_s(t_j))\), and elsewhere
+\(L_s\le L_s(t_j)+\log 2\). These estimates use
+\(\int_0^a\log(8/(\eta+x))\dd x\le a(1+\log(8/(\eta+a)))\).
+In a group of separation \(\gtrsim\eta T^2\), summing
+\(1+L_s(t_j)\) gives \(O((\eta T^2)^{-1}+\log(2/\eta))\)
+by ordering distances and integrating the decreasing logarithm.
+Multiplying by \(a_j/\ell_j\asymp T^{3/2}\) in
+\eqref{eq:logaverage} and summing gives
+\[
+    C\eta^{-1}\sum_T T^{-1/2}
+            +C\eta^{-3/4}\log(2/\eta)\lesssim\eta^{-1}.
+\]
+The constant term of \(M_0\) also satisfies \eqref{eq:logcost}.
+\end{proof}
+
+We use the real part of a holomorphic function to move the lift
+inwards. Its imaginary part shifts the centers, so choosing the phase
+becomes a fixed point problem.
+
+\begin{lemma}\label{lem:phase}
+For every sufficiently small fixed \(\tau>0\) and all small \(\eta\),
+there is an odd real \(2\pi\)-periodic \(C^1\) phase \(\phi\) with
+\(\|\phi\|_\infty\le\sqrt\eta\) and
+\(\|\phi'\|_\infty\le\kappa_0\) for which the real rational function
+\begin{equation}\label{eq:P}
+ P(z)=\tau\left(\eta+\sum_j\ell_j^2
+        \frac{1+(1-\ell_j)\bar\zeta_j z}{1-(1-\ell_j)\bar\zeta_j z}
+                                                   \right)
+\end{equation}
+with centers \(t_j(\phi)\) satisfies
+\(\Ima P(e^{it})=\phi(t)\). It has
+\begin{equation}\label{eq:Pbound}
+ \Rea P(e^{it})\asymp \tau B(t),\qquad
+ \|P\|_{\E}\lesssim\tau\eta^{3/4},\qquad
+ \|P'\|_{\E}\lesssim\tau .
+\end{equation}
+For some fixed \(c>0\), \(P\) is holomorphic with the same derivative
+bound on a neighborhood of
+\(\{s e^{it}:0\le s\le1+c B(t),\,t\in\R\}\).
+\end{lemma}
+
+\begin{proof}
+For each odd phase in the stated class, form \(P\) using its
+continued centers. Since
+\(|1-(1-\ell_j)\bar\zeta_j e^{it}|\asymp D_j(t)\),
+Lemma~\ref{lem:width} gives the size and derivative bounds on the
+circle. In the real part, each Poisson kernel contributes a term
+comparable to \(\tau\ell_j^3/D_j(t)^2\), which gives the first
+estimate. Since \(B(t)\lesssim D_j(t)\), the denominator bounds
+persist along the outward segment of length \(c B(t)\) for small
+fixed \(c\). The maximum principle gives the interior bounds.
+
+We now consider the map \(\phi\mapsto\Ima P|_{\T}\).
+Conjugation pairs the centers of an odd phase with equal initial
+weights, so the image is odd. By \eqref{eq:Pbound} the map preserves
+the class for small \(\tau,\eta\). Along a linear interpolation of
+two phases, the angular speed of every center is bounded by a
+constant times their uniform distance, by implicit differentiation
+at the crossing. Differentiating \eqref{eq:P} along this path gives
+a uniform Lipschitz constant at most
+\[
+                 C\tau\sup_t\sum_j \ell_j^2/D_j(t)^2<1/2
+\]
+for small \(\tau\). Starting at zero, the iterates therefore converge
+uniformly. Their centers converge as well by the same speed bound.
+
+To see that the limit still belongs to the prescribed \(C^1\) class,
+fix \(\eta\). The sum in \eqref{eq:P} is then finite and the
+\(\ell_j\) are fixed and positive. As the centers converge, the images
+converge in \(C^1\). Thus the limit belongs to the class and is a
+fixed point.
+\end{proof}
+
+\subsection{Continuation past the contracted circle}
+We apply Lemma~\ref{lem:match} to the displacement from
+Lemma~\ref{lem:phase}. The correction at the inner circle must
+leave enough room for continuation to the outer curve.
+
+\begin{proposition}\label{prop:deform}
+Fix a sufficiently small \(\tau>0\) in Lemma~\ref{lem:phase}.
+Use \(B,H\) from \eqref{eq:BM} with centers \(t_j(\phi)\) at its
+fixed point and the initial weights \(a_j\).
+For all small \(\eta\), the rows admit a real holomorphic solution
+\(c_1+b_1 f_*\) on a neighborhood of
+\[
+              \{s e^{it}:0\le s\le\rho+\beta B(t),\,t\in\R\},
+                    \qquad \rho=1-\eta ,
+\]
+where \(\beta>0\) is a sufficiently small fixed constant.
+On each of the curves \(z=\rho e^{it}\) and
+\(z=(\rho+\beta B(t))e^{it}\) it satisfies
+\begin{equation}\label{eq:cost}
+       |f_*(z)|+\sum_{i=2}^p |v_i(z)(c_1(z)+b_1(z)f_*(z))|^{-1}
+                                      \le \exp(C H(t)).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First fix the matching radius \(r\). We take \(\tau\) small and
+then \(\beta\) sufficiently small compared with \(\tau\), both
+independently of \(\eta\). After matching the displaced lift to the
+inner solution, we estimate its depth in the moving domain and use
+this depth to bound the projection.
+
+\noindent\textbf{Step 1. The corrected lift.}
+On a fixed compact subannulus about the matching circle,
+\(\|P\|_r\lesssim_r \tau\eta\) by \eqref{eq:P} and
+\eqref{eq:widthsum}. Lemma~\ref{lem:match} with \(w_0=w e^{-P}\)
+gives the outer function
+\[
+              w_*=w e^{-P}+a q_-,\qquad
+              \|q_-\|_r\lesssim_r\tau\eta .
+\]
+Here \(a\) is from \eqref{eq:factor}. This function extends to the
+proposed outer curve, since \(w\) extends through \(\T\).
+Uniform convergence gives \(w_*(z)\in G_z\) on fixed compact
+subannuli inside \(\T\).
+
+\noindent\textbf{Step 2. Depth in the moving domain.}
+We work in the part of the stated closed region near \(\T\).
+Write \(\zeta=e^{it}\) and \(z=(1-d)\zeta\), where
+\[
+        1-d\le\rho+\beta B(t),\qquad
+        \eta-\beta B(t)\le d\le d_0
+\]
+for a sufficiently small fixed \(d_0>0\). Where the outer curve
+extends beyond \(\T\), \(d\) may be negative. Set
+\[
+ \xi=e^{-\ii\phi(t)}w(\zeta),\quad
+ D=d+\beta B(t)\ge\eta,\quad S=D+\tau B(t),\quad
+ l_\xi(z')=F_{z'}(\xi)
+\]
+in the chart based at \(\zeta\).
+Since \(\phi(t)=\Ima P(\zeta)\), Taylor expansion at \(\zeta\)
+and the derivative bound in \eqref{eq:Pbound} give
+\begin{equation}\label{eq:depthcalc}
+ \frac{w_*(z)-l_\xi(z)}{\xi}
+    =-\Rea P(\zeta)-\alpha(t)d
+          +O\big((|d|+\tau B(t))^2+\tau|d|+\tau\eta\big),
+\end{equation}
+where
+\[
+ \alpha(t)=\frac{\zeta w'(\zeta)}{w(\zeta)}
+                   -\frac{\zeta l_\xi'(\zeta)}{\xi}.
+\]
+Both terms in \(\alpha\) are real since the two functions are
+unimodular on the circle. By \eqref{eq:slope} and continuity in
+\(\xi\), \(0<c\le\alpha\le C\) uniformly for small \(\eta\).
+Writing \(-\alpha d=-\alpha D+\alpha\beta B\), we absorb the
+positive term \(\alpha\beta B\) into \(\Rea P(\zeta)\asymp\tau B\)
+by taking \(\beta/\tau\) small. The matching error is
+\(O(\tau\eta)=O(\tau D)\) since \(D\ge\eta\). Also
+\(|d|\le D+\beta B\), so the other errors are \(O(S^2+\tau S)\).
+For small \(\tau\) and a sufficiently thin fixed collar, the real
+part in \eqref{eq:depthcalc} is therefore at most \(-c_1 S\)
+and the modulus is at most \(C_1 S\).
+
+The point \(x_0=\xi+w_*(z)-l_\xi(z)\) thus lies in \(\D\), with
+\(1-|x_0|\asymp S\). By \eqref{eq:chords},
+\[
+ |F_z(x_0)-w_*(z)|\le C S^2\log(K'/S),\qquad
+ \dist(F_z(x_0),\partial G_z)\gtrsim S .
+\]
+Indeed the chord from \(\xi\) to \(x_0\) has length comparable
+to \(S\), and every chord from \(x_0\) to \(\T\) has length
+at least a fixed multiple of \(S\). The parameter distance is at
+most \(C S\). In a sufficiently thin fixed collar the first bound is
+smaller than half the second. Hence \(w_*(z)\in G_z\).
+By the lower chord bound in \eqref{eq:chords},
+\[
+  |F_z^{-1}(w_*(z))-x_0|
+     \lesssim \big(S^2\log(K'/S)\big)^{1/(1+C S)}=o(S)
+                              \quad(S\to0).
+\]
+We have proved, with \(x=F_z^{-1}(w_*(z))\),
+\[
+              1-|x|\asymp S,\qquad |x-\xi|\lesssim S .
+\]
+This gives the inclusion for \(d\le d_0\). Step 1 covers the
+remaining annulus between the matching circle and \(|z|=1-d_0\).
+The graph of \(w_*\) over the outer curve is compact in the open set
+\(\{(z,w):w\in G_z\}\), so the lift stays in \(G_z\) on a neighborhood
+of that curve. We now join \(\pi_z(w_*)\) to \(f_0\) across the matching circle
+by the argument following Lemma~\ref{lem:match} in
+Section~\ref{sec:matching}.
+
+\noindent\textbf{Step 3. Size of the projected solution.}
+On both curves \(S\asymp B(t)\), with constants now allowed to
+depend on \(\tau,\beta\). By \eqref{eq:projheight}, any height
+above one is at most a constant times
+\[
+               \frac{a_j B(t)}{(B(t)+d(t,t_j))^2}
+\]
+for a retained center, using the comparable initial weight \(a_j\).
+For an omitted center the bound is \(O(\eta/B(t))=O(1)\).
+If \(d(t,t_j)\le\ell_j\), the \(j\)-th summand in \(B(t)\) is at
+least \(\ell_j/4\). Otherwise the distance alone controls \(D_j(t)\).
+Thus \(B(t)+d(t,t_j)\gtrsim D_j(t)\) for every retained center.
+By \eqref{eq:BM} all heights are \(O(H(t))\), where \(H(t)\ge1\).
+By \eqref{eq:heightlog} this controls the logarithmic size in the
+fiber over \(\zeta\). In \eqref{eq:motion} the map \(h_z\) is
+uniformly bi-Lipschitz and takes the punctures to their new positions.
+The factors \(D_{1i}\) are bounded away from zero on the collar.
+Using \eqref{eq:targets} now proves \eqref{eq:cost}.
+\end{proof}

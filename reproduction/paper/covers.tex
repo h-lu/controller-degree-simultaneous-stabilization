@@ -1,0 +1,262 @@
+\section{A family of covers near the circle}\label{sec:covers}
+From now on we assume \eqref{eq:separation}. For the sharp estimate
+we need to locate the small row products. We study the punctured
+spheres in \eqref{eq:targets}, treating the perturbations of all row
+entries as independent complex parameters. This will let us estimate
+their effect using only the uniform norm.
+
+Fix a real solution on \(\D\) and denote its normalized coordinate
+in \eqref{eq:coordinate} by \(f\).
+For \(\lambda=(z,E)\) near \(\T\times\{0\}\), let
+\[
+ v_{i,\lambda}=v_i(z)+E_i,\qquad E\in\C^{p\times2},\qquad
+ c_\lambda=\frac{c_1(z)}{v_{1,\lambda}c_1(z)},\qquad
+ b_\lambda=(-n_{1,\lambda},d_{1,\lambda})^t .
+\]
+In the coordinate \(y\) of \(c_\lambda+b_\lambda y\) the admissible
+set \(X_\lambda\) is \(\C\) minus \(p-1\) distinct finite points,
+depending holomorphically on \(\lambda\). As a subset of the sphere
+it also omits \(\infty\). In subscripts \(z\)
+stands for \((z,0)\), and a derivative with respect to a parameter
+will always be indicated explicitly. Besides ordinary conjugation
+\(\bar\lambda=(\bar z,\bar E)\), we use the antiholomorphic
+involution \(\lambda^*=(1/\bar z,\bar E)\). Its fixed slice is
+\(\{|z|=1,\ E=\bar E\}\).
+
+\subsection{Normalization and holomorphic dependence}
+We need a family of covers on which \(f\) has a single-valued lift.
+We normalize the covering domain to be \(\D\) on the fixed slice
+\(\lambda=\lambda^*\) and allow its boundary to move off that slice.
+
+\begin{lemma}\label{lem:cover}
+On a neighborhood of \(\T\times\{0\}\) there are bounded Jordan
+domains \(G_\lambda\) containing 0 and universal covers
+\(\pi_\lambda:G_\lambda\to X_\lambda\), jointly holomorphic in
+parameter and covering variable. The projection
+\((\lambda,w)\mapsto(\lambda,\pi_\lambda(w))\) is a covering map
+of the total spaces. We have \(G_{\bar\lambda}=\{\bar w:w\in G_\lambda\}\)
+and \(\pi_{\bar\lambda}(\bar w)=\overline{\pi_\lambda(w)}\).
+For \(\lambda=\lambda^*\) one has \(G_\lambda=\D\).
+
+Locally about \(\lambda_0=(\zeta,0)\), \(\zeta\in\T\), there are
+sphere homeomorphisms \(F_\lambda,h_\lambda\), equal to the identity
+at \(\lambda_0\), continuous jointly and holomorphic in \(\lambda\)
+at each fixed finite point. We have the commutative diagram
+\begin{equation}\label{eq:motion}
+ F_\lambda(0)=0,\qquad G_\lambda=F_\lambda(\D),\qquad
+ \begin{CD}
+ \D @>{F_\lambda}>> G_\lambda\\
+ @V{\pi_\zeta}VV @VV{\pi_\lambda}V\\
+ X_\zeta @>{h_\lambda}>> X_\lambda
+ \end{CD}
+ \,.
+\end{equation}
+The maps \(h_\lambda\) fix \(\infty\), are uniformly bi-Lipschitz
+on \(\C\), and equal the identity outside a fixed compact set.
+The maps \(F_\lambda\) fix \(\infty\). Parameter neighborhoods and
+bounds on \(F_\lambda(\E)\) can be taken uniform in \(\zeta\).
+
+There is a single-valued real holomorphic function \(w\) on an annulus
+\(r_0<|z|<1\) with \(w(z)\in G_z\) and \(\pi_z(w(z))=f(z)\).
+\end{lemma}
+
+\begin{proof}
+We first fix a base section for the covers. We then apply the
+holomorphic dependence theorem for the Beltrami equation and normalize
+the resulting covers on the slice \(\lambda=\lambda^*\).
+
+\noindent\textbf{Step 1. A reference section.}
+In a thin closed annulus around \(\T\), the finite punctures are
+uniformly separated. Along each radius we can identify the fibers
+continuously by small translations near the punctures, multiplied by
+smooth cutoffs with disjoint supports. These identifications can be
+chosen conjugation symmetric. In these coordinates we deform the
+section \(f\) on the inner part of the annulus by moving its argument
+radially to a fixed inner circle. Transporting the restriction to that
+circle out to \(\T\), we obtain a continuous finite section avoiding
+all punctures.
+
+We approximate this section uniformly on \(\T\) by a real Laurent
+polynomial \(\psi(z)\). The section stays a positive distance from the
+punctures. Hence for a sufficiently close approximation and a thinner
+annulus, \(\psi(z)\in X_\lambda\) for all small \(E\). For \(E=0\)
+we can join the transported section to \(\psi\) by straight segments
+near \(\T\). Together the two deformations give a homotopy through
+real continuous sections from \(f\) to \(\psi\) on the inner annulus.
+
+\noindent\textbf{Step 2. Local extension of the covers.}
+The uniformization theorem gives a disk cover of each \(X_\lambda\),
+since \(p\ge3\). At \(\lambda_0\) take the unique one with
+\(\pi_\zeta(0)=\psi(\zeta)\) and \(\pi_\zeta'(0)>0\).
+On the target plane, \(h_\lambda\) moves the finite punctures to
+their new positions and \(\psi(\zeta)\) to \(\psi(z)\). We multiply
+each displacement by a fixed smooth cutoff equal to one near the
+point, with disjoint compact supports. For small parameter changes,
+\(h_\lambda\) is a diffeomorphism. Its Beltrami coefficient is uniformly
+small and depends holomorphically on \(\lambda\) in \(L^\infty\).
+
+Pulling this coefficient back by \(\pi_\zeta\) gives
+\(\mu_\lambda\) in \(\D\). We extend it to \(|x|>1\) by
+\[
+ \overline{\mu_{\lambda^*}(1/\bar x)}\,x^2/\bar x^2 .
+\]
+The coefficient on the sphere is still holomorphic in the parameters.
+By the measurable Riemann mapping theorem with parameters
+\cite[Theorem~11]{AB}, the unique quasiconformal solution \(H_\lambda\)
+fixing \(0,1,\infty\) is jointly continuous and holomorphic in
+\(\lambda\) at every fixed finite point. Equivalently one may use
+\cite[Theorem~A]{ES} with \(l=0\), exponent \(3\) and
+\(\|\mu_\lambda\|_\infty<1/\|\mathcal B\|_{L^3\to L^3}\) on a
+smaller parameter ball, where \(\mathcal B\) is the Beurling transform.
+Point evaluation is continuous on \(W^{1,3}_{\rm loc}(\C)\).
+On \(\lambda=\lambda^*\) uniqueness implies commutation with
+\(x\mapsto1/\bar x\), so \(H_\lambda(\D)=\D\).
+The map
+\[
+  \widetilde\pi_\lambda=h_\lambda\pi_\zeta H_\lambda^{-1}
+           \quad\text{on } H_\lambda(\D)
+\]
+is a holomorphic cover for each \(\lambda\), since the Beltrami
+coefficients of \(h_\lambda\pi_\zeta\) and \(H_\lambda\) agree on
+\(\D\). To prove joint holomorphy, fix \(w=H_\lambda(x)\).
+Along the holomorphic graph through this point the value of the cover
+is \(h_\lambda(\pi_\zeta(x))\), holomorphic in the parameter.
+The derivative in the covering variable is jointly continuous by
+local Cauchy integrals. Expanding from the graph back to the fixed
+point \(w\) after a parameter increment \(v\), we obtain
+\[
+ \widetilde\pi_{\lambda+v}(w)
+ = h_{\lambda+v}(\pi_\zeta(x))
+   -\widetilde\pi'_\lambda(w)\big(H_{\lambda+v}(x)-w\big)+o(\|v\|).
+\]
+This proves complex differentiability in the parameters at fixed
+\(w\), hence joint holomorphy.
+
+\noindent\textbf{Step 3. Normalization and lifting.}
+For \(a(\lambda)=\widetilde\pi_\lambda'(0)\), put
+\[
+ \chi(\lambda)=
+ \left(\frac{\overline{a(\lambda^*)}}{a(\lambda)}\right)^{1/2},
+ \quad F_\lambda=H_\lambda/\chi(\lambda),\qquad
+ \pi_\lambda(w)=\widetilde\pi_\lambda(\chi(\lambda)w),
+\]
+taking \(\chi(\lambda_0)=1\).
+On \(\lambda=\lambda^*\), the normalized disk covers take zero to
+\(\psi(z)\) with positive derivative, so they agree there.
+In a local angle coordinate for \(z\), this slice is totally real of
+maximal dimension. We take the base charts to be products of short
+annular sectors around \(\T\) and balls about \(E=0\). Every component
+of an overlap meets the slice in a relatively open set. Hence the
+Taylor coefficients at \(w=0\) agree on the overlap by analytic
+continuation. The biholomorphism between the two universal covers
+fixing zero is then the identity near zero, and consequently on the
+whole domain. Thus both the domains and the covers agree.
+The same uniqueness proves conjugation symmetry. A finite cover of
+\(\T\) suffices. Recentering a chart amounts to composing each of
+\(F_\lambda,h_\lambda\) on the right with its inverse at the new base
+parameter. This gives the uniform local assertions.
+
+By the horizontal maps in \eqref{eq:motion} the projection of total
+spaces is locally the product of the identity and \(\pi_\zeta\).
+Lifting the homotopy from \(\psi\) to \(f\) from the zero section
+gives \(w\), holomorphic by local inversion and real by uniqueness.
+\end{proof}
+
+\subsection{Control of chords and inward displacements}
+Since \(G_z\) need not be convex, we will take convex combinations
+in the reference disk and estimate how the motion changes a chord.
+In a chart based at \(\zeta\), for distinct \(x,y\in\E\), set
+\[
+ A_\lambda(x,y)=\log\frac{F_\lambda(x)-F_\lambda(y)}{x-y},
+                      \qquad A_{(\zeta,0)}=0 .
+\]
+The logarithm is taken in a small parameter ball. Its real part is
+bounded above by \(\log(K/|x-y|)\) for a uniform \(K>2\).
+Schwarz's lemma for a half-plane on each complex line through the
+base parameter gives, on a smaller ball,
+\begin{equation}\label{eq:chords}
+ |A_\lambda(x,y)|
+ \le C(|z-\zeta|+\|E\|)\log(K/|x-y|).
+\end{equation}
+The branches vary continuously with the two distinct points, by
+continuation along parameter segments. On the smaller ball, Cauchy's
+estimates also give
+\begin{equation*}\tag{\theequation a}\label{eq:parameter}
+              \sup_{x\in\E}\|\partial_\lambda F_\lambda(x)\|\le C .
+\end{equation*}
+In particular, for \(\zeta=z/|z|\), the boundary of \(G_\lambda\) is
+within \(C(||z|-1|+\|E\|)\) of \(\T\) pointwise in this chart.
+The corresponding smaller and larger concentric disks bound
+\(G_\lambda\) from inside and outside.
+
+\begin{lemma}\label{lem:inward}
+For the lift in Lemma~\ref{lem:cover} there are constants \(c,L>0\)
+with
+\begin{equation}\label{eq:depthweak}
+       \dist(w(z),\partial G_z)\ge c(1-|z|)^L
+\end{equation}
+near \(\T\) on the inside. Let \(v\) be a bounded holomorphic
+function on an inner annulus satisfying \(|v|\le1-\kappa\) near
+\(\T\), for some \(\kappa>0\). For any fixed \(r<1\) sufficiently
+close to one, put \(\rho=1-t^2\). As \(t\downarrow0\),
+\begin{equation}\label{eq:inward}
+  (1-t)w(\rho z)+t v(\rho z)+O(t^2)\ \in G_z
+                            \qquad(r\le |z|\le1)
+\end{equation}
+for every error term bounded in modulus by a fixed multiple of \(t^2\).
+\end{lemma}
+
+\begin{proof}
+\textbf{Step 1. Distance to the boundary.}
+In the chart at \(\zeta\in\T\) write \(w(z)=F_z(x(z))\).
+For \(\xi\in\T\), the expression
+\[
+ B(z)=\log(x(z)-\xi)+A_z(x(z),\xi)
+\]
+is a continuous logarithm of the nonvanishing holomorphic function
+\(w(z)-F_z(\xi)\), so \(B\) is holomorphic. We can take the imaginary
+part of the first logarithm uniformly bounded because \(x(z)-\xi\)
+lies in a half-plane.
+With \(K_1\) sufficiently large, \(H=\log K_1-\Rea B\ge1\).
+By \eqref{eq:chords}, on a smaller chart,
+\[
+  \log(K/|x(z)-\xi|)\le C H(z),\qquad
+  |\Ima B(z)|\le C(1+|z-\zeta|H(z)).
+\]
+At \(z=s\zeta\), the positive harmonic function \(H\) is bounded by
+\(3H(s\zeta)\) in the disk of radius \((1-s)/2\) about \(z\).
+The gradient estimate for \(\Ima B\) on this disk and the
+Cauchy--Riemann equations give
+\[
+ \left|\frac{d}{ds}H(s\zeta)\right|\le C((1-s)^{-1}+H(s\zeta)).
+\]
+Starting on a fixed inner circle, where compactness gives a uniform
+bound, integration yields \(H(s\zeta)\le C\log(2/(1-s))\).
+Taking the infimum of \(|w(s\zeta)-F_{s\zeta}(\xi)|\) over \(\xi\)
+proves \eqref{eq:depthweak}.
+
+\noindent\textbf{Step 2. The inward displacement.}
+For \eqref{eq:inward} put \(d=1-|z|\) and choose
+\(0<\beta<1/(L+1)\). When \(d\ge t^\beta\), the distance of
+\(w(\rho z)\) to the boundary of \(G_{\rho z}\) is at least
+\(c t^{\beta L}\) by \eqref{eq:depthweak} near \(\T\) and compactness
+farther inside. Since \(\beta L<1\), this dominates both the \(O(t)\)
+displacement of the point and the \(O(t^2)\) motion of the boundary.
+
+When \(d<t^\beta\), we work in the chart at \(z/|z|\).
+Write \(w(\rho z)=F_{\rho z}(x)\) and set \(y=v(\rho z)\),
+\(x'=(1-t)x+ty\). Then \(|x'|\le1-\kappa t\). We claim that
+\[
+                  F_z(x')-F_z(x)=x'-x+o(t)
+\]
+uniformly. Indeed for \(|x'-x|\ge t^2\), the log ratio in
+\eqref{eq:chords} is \(O(t^\beta|\log t|)\) and \(|x'-x|\le2t\).
+For shorter chords both differences are \(o(t)\), using the upper
+bound \(C|x'-x|^{1-Ct^\beta}\) for the image chord.
+Since \(F_z(x)-x=O(d)\) and
+\(F_{\rho z}(x)-F_z(x)=O(t^2)\), the point in \eqref{eq:inward}
+is within \(o(t)\) of \(F_z(x')\).
+For every \(\xi\in\T\), \(|x'-\xi|\ge\kappa t\), and
+\eqref{eq:chords} gives \(|F_z(x')-F_z(\xi)|\ge\kappa t/2\)
+for small \(t\). This proves the inclusion.
+\end{proof}

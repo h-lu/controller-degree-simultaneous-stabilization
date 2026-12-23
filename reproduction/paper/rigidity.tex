@@ -1,0 +1,295 @@
+\section{Critical lifts and their perturbations}\label{sec:rigidity}
+We now assume that \(V\) is critical. We first prove that every lift
+from Lemma~\ref{lem:cover} extends across \(\T\) with unimodular values.
+The same argument gives a strict inequality between two winding
+numbers. We use their difference to estimate perturbations on a
+fixed annulus \(r_1<|z|<1\) inside the unit circle.
+
+\subsection{Matching at an inner circle}\label{sec:matching}
+After changing the lift outside an inner circle, we must match its
+projection there to a solution in the disk. We allow a correction to
+the lift that extends outwards from the circle.
+Fix \(r_0<r<1\) in the annulus of Lemma~\ref{lem:cover}.
+For \(g(z)=\sum_{\ell\in\Z}g_\ell z^\ell\) write
+\[
+ \|g\|_r=\sum_{\ell\in\Z}|g_\ell|r^\ell .
+\]
+Let \(\mathcal A_r\) be the Banach algebra on the circle of radius
+\(r\) with this norm, and let \(P_+\), \(P_-\) retain respectively
+the nonnegative and strictly negative powers. We use the real
+subspaces of functions with real Laurent coefficients when applying
+the implicit function theorem.
+
+Along the solution \(f\) use the branch \(W(z,y)\) of the inverse
+of \(\pi_z\) with \(W(z,f(z))=w(z)\).
+The branch exists in a neighborhood of the graph over each compact
+subannulus. Write
+\[
+ M(z)=\partial_y W(z,f(z)),\qquad k=\wind_{|z|=r} M .
+\]
+Here \(M\) is holomorphic, single-valued and nonvanishing on
+\(r_0<|z|<1\).
+There is a factorization
+\begin{equation}\label{eq:factor}
+      M=z^k M_-M_+,\qquad a=z^kM_-,\qquad a^+(z)=M_-(1/z),
+\end{equation}
+where \(M_+\) is holomorphic and invertible in \(\D\) and \(M_-\)
+is holomorphic and invertible on \(|z|>r_0\) including infinity,
+with \(M_-(\infty)=1\). Indeed, \(z^{-k}M\) has winding number zero.
+We choose the sign of \(\pm z^{-k}M\) so that its logarithm is real
+on the positive radius. Exponentiating the strictly negative and
+nonnegative parts of the Laurent series of this logarithm gives the
+two factors, with the sign restored in \(M_+\).
+In particular \(|a|=|a^+|\) on \(\T\).
+
+After division by \(a\), the correction to the lift will have only
+negative powers.
+
+\begin{lemma}\label{lem:match}
+For \(w_0\in\mathcal A_r\) close to \(w\) in \(\|\cdot\|_r\), there
+exist \(f_0\in P_+\mathcal A_r\) close to \(f\) and
+\(q_-\in P_-\mathcal A_r\) such that
+\begin{align*}
+ W(z,f_0(z))&=w_0(z)+a(z)q_-(z)\qquad (|z|=r),\\
+ \|f_0-f\|_r+\|q_-\|_r&\lesssim\|w_0-w\|_r .
+\end{align*}
+If \(w_0=w+t a h+O(t^2)\) in this norm, with
+\(h\in P_+\mathcal A_r\) fixed, then \(\|q_-\|_r=O(t^2)\).
+The choices preserve reality.
+\end{lemma}
+
+\begin{proof}
+The substitution \(f_0\mapsto W(\cdot,f_0)\) is analytic near \(f\)
+in these algebras. Indeed the Taylor coefficients in \(y-f(z)\)
+are holomorphic on a fixed thin annulus about \(|z|=r\), with
+geometric bounds on its two boundary circles. Cauchy's formula gives
+the same type of bounds in \(\mathcal A_r\).
+In the equation
+\[
+             P_+\big((W(\cdot,f_0)-w_0)/a\big)=0
+\]
+the derivative in \(f_0\) at \((f,w)\) is multiplication by
+\(M/a=M_+\), an isomorphism of \(P_+\mathcal A_r\).
+The implicit function theorem gives \(f_0\). The quotient in
+parentheses then has only negative powers and is the required
+\(q_-\). Both depend analytically on \(w_0\), giving the norm bound.
+For the stated variation we have \(f_0=f+t h/M_++O(t^2)\).
+Thus the linear term \(t a h\) in \(W(\cdot,f_0)\) cancels the
+one in \(w_0\), leaving \(q_-=O(t^2)\).
+\end{proof}
+
+The inner solution \(f_0\) preserves avoidance on \(|z|\le r\) by
+compactness. Whenever \(w_0+a q_-\) extends holomorphically outwards
+with values in \(G_z\), its projection agrees with \(f_0\) on the
+circle. Continuity across the circle and Morera's theorem give one
+holomorphic function on the union. The negative series \(q_-\)
+is bounded on \(|z|\ge r\) by \(\|q_-\|_r\).
+
+\subsection{The boundary value and the index}
+By Lemma~\ref{lem:match}, a variation \(a h\) with \(h\in H^\infty\)
+requires only a second-order correction. We use criticality to
+exclude \(\|w+a h\|_{L^\infty(\T)}<1\).
+
+\begin{proposition}\label{prop:reflection}
+For a critical family satisfying \eqref{eq:separation}, the lift \(w\)
+extends holomorphically through \(\T\) and satisfies
+\begin{equation}\label{eq:reflection}
+             |w|=1\ \text{ on }\T,\qquad
+             n_w:=\wind_{\T}w< k .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first use criticality to compute a distance in \(L^\infty\).
+A maximizing vector for the associated Hankel operator will then
+give both assertions in \eqref{eq:reflection}.
+
+\noindent\textbf{Step 1. Distance to bounded analytic functions.}
+We use the usual Hardy spaces on \(\T\). A bounded holomorphic
+function on an inner annulus is the sum of a bounded holomorphic
+function on the disk and a negative Laurent series analytic through
+\(\T\). In particular \(g=w a^+/a\) has boundary values. Since
+\(|w(z)|\le1+O(1-|z|)\) and \(|a|=|a^+|\) on \(\T\), we have
+\(\|g\|_\infty\le1\).
+
+If \(\dist_{L^\infty}(g,H^\infty)<1\), choose
+\(h_1\in H^\infty\) with \(\|g-h_1\|_\infty<1\).
+Then \(h=-h_1/a^+\in H^\infty\) and \(v=w+a h\) has boundary norm
+strictly below one since \(|a/a^+|=1\) on \(\T\). Averaging \(h\)
+with its conjugate reflection preserves this bound, so we may take
+\(h\) real. Poisson extension from \(\T\) recovers the disk part
+of \(v\) exactly and the negative Laurent part up to an error
+tending uniformly to zero at \(\T\). Consequently
+\(|v|\le1-\kappa\) near \(\T\) for some \(\kappa>0\).
+Set \(\rho=1-t^2\) and take
+\[
+ w_0(z)=(1-t)w(\rho z)+t v(\rho z)
+        =w(z)+t a(z)h(z)+O(t^2)
+\]
+in \(\mathcal A_r\), using Cauchy estimates on neighboring circles.
+By Lemma~\ref{lem:match}, \(\|q_-\|_r=O(t^2)\).
+Lemma~\ref{lem:inward} therefore gives \(w_0+a q_-\in G_z\) on
+\(r\le|z|\le1\) for \(r\) fixed sufficiently close to one.
+Since \(\rho<1\), the corrected lift continues across \(\T\) and
+stays in the open domains there. We project and glue to \(f_0\)
+by Morera's theorem as after Lemma~\ref{lem:match}.
+By \eqref{eq:coordinate} the result is a strict column,
+contradicting criticality. Thus \(\dist_{L^\infty}(g,H^\infty)=1\).
+
+\noindent\textbf{Step 2. A maximizing vector.}
+Let \(H_g h=P_-(g h)\) for \(h\in H^2\), with \(P_-\) now the
+orthogonal projection onto the strictly negative frequencies.
+By Nehari's theorem \cite{Nehari} and Step 1,
+\[
+ \|H_g\|_{\rm op}=\dist_{L^\infty}(w a^+/a,H^\infty)=1.
+\]
+To check the first equality with our frequency convention, consider
+\(q\mapsto\int_{\T}g q\dd m\) on analytic polynomials with \(q(0)=0\).
+For nonzero \(q\) we can write \(q=z h_1h_2\) with
+\(\|h_1\|_2\|h_2\|_2=\|q\|_1\) by removing the finite Blaschke
+factor of \(q/z\) and taking a square root of the remaining factor.
+Only the strictly negative frequencies of \(g h_1\) contribute to
+the integral against \(z h_2\). Thus the functional has norm at most
+\(\|H_g\|_{\rm op}\). By Hahn--Banach it extends to \(L^1\) with
+the same norm. Its representing function in \(L^\infty\) has the
+same strictly negative coefficients as \(g\), so their difference
+belongs to \(H^\infty\). This bounds the distance by \(\|H_g\|_{\rm op}\).
+The reverse inequality follows since analytic symbols have zero
+Hankel operator.
+
+For some \(0<q<1\), the matrix entries satisfy
+\(|g_{-1-j-\ell}|\le Cq^{j+\ell}\) by Laurent expansion on an
+inner circle. Hence \(H_g\) is Hilbert--Schmidt and thus compact.
+Its operator norm is attained at a unit vector \(h_0\). Equality in
+\[
+           1=\|H_g h_0\|_2\le\|g h_0\|_2\le1
+\]
+implies that \(g h_0=H_g h_0\), since the orthogonal projection
+preserves the norm of \(g h_0\). Also \(H_g^*H_g h_0=h_0\).
+Row \(j\) and column \(\ell\) of the matrix have \(\ell^2\) norms
+\(O(q^j)\) and \(O(q^\ell)\), respectively. By Cauchy--Schwarz the
+coefficients of \(H_g h_0\) and \(h_0=H_g^*(H_g h_0)\) therefore
+decay geometrically. Both functions extend through \(\T\).
+By uniqueness of Laurent coefficients their quotient
+\((H_g h_0)/h_0\) continues \(g\) meromorphically across \(\T\).
+Boundedness excludes poles there. Since \(\|g h_0\|_2=\|h_0\|_2\)
+and \(|g|\le1\), we have \(|g|=1\) wherever \(h_0\ne0\) on
+\(\T\), and hence everywhere by continuity. Multiplication by
+\(a/a^+\) gives the same extension and modulus assertions for \(w\).
+
+\noindent\textbf{Step 3. The sign of the index.}
+If \(m=\wind_{\T} g=n_w-k\) were nonnegative, we could factor
+\(g=g_- z^m g_+\) as in \eqref{eq:factor}, now across \(\T\).
+Both \(g_-\) and \(1/g_-\) have only nonpositive frequencies.
+Their multiplication operators preserve the negative-frequency
+subspace, so their compressions to \(H^2\) are mutual inverses.
+Thus \(h\mapsto P_+(g h)\), the composition of multiplication by
+\(z^m g_+\) with the compression for \(g_-\), would be injective.
+This contradicts \(P_+(g h_0)=0\).
+\end{proof}
+
+\subsection{Quantitative control under perturbation}
+We compare two lifts in the same family of covers. The inequality
+\(k-n_w>0\) in \eqref{eq:reflection} allows us to choose a positive
+weight on \(\T\) so that the linear term of the weighted relative
+change has only strictly positive Fourier modes on an inner circle.
+The condition that the perturbed lift stays inside its domain then
+bounds these modes by the size of the perturbation.
+
+\begin{proposition}\label{prop:perturb}
+Let \(V^{(j)}=V+E_j\) have strict columns, where \(E_j\) is real
+and holomorphic near \(\E\) and \(0<\eps_j=\|E_j\|_{\E}\to0\).
+Use \eqref{eq:coordinate} with \(c_\lambda,b_\lambda\) at
+\(\lambda=(z,E_j(z))\), and suppose the resulting \(f_j\) converge
+locally uniformly to \(f\) in \(\D\). On a fixed annulus
+\(r_1<|z|\le1\) the lifts \(w_j\) obtained by
+continuing the inverse branch near \(w\) from an inner circle exist
+for all large \(j\).
+There are holomorphic \(H_j\) in \(\D\) with
+\(\Rea H_j>0,\ H_j(0)=1\), such that for \(r_1<|z|<1\),
+\begin{equation}\label{eq:perturb}
+ |w_j-w|+(1-|z|)|w_j'-w'|
+                    \le C\eps_j(1+|H_j(z)|).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We estimate the nonpositive coefficients on a fixed inner circle
+and the positive coefficients by a one-sided boundary inequality.
+
+\noindent\textbf{Step 1. The linearization on the inner circle.}
+By \eqref{eq:reflection} we can increase \(r_0\) so \(w\) has no
+zeros in the annulus. Fix \(r\in(r_0,1)\).
+For large \(j\), \(v_{1,\lambda}c_1(z)\ne0\) on \(\E\), so \(f_j\)
+is holomorphic there. Local uniform convergence gives an inverse
+branch along \(f_j\) near \(|z|=r\). Since inclusion of this thin
+annulus into the full annulus is a homotopy equivalence, the covering
+property in Lemma~\ref{lem:cover} allows continuation of the lift
+up to \(\T\) and, for each \(j\), holomorphically across it.
+
+Write \(d=k-n_w\ge1\). Applying the Laurent factorization to \(M/w\)
+on the inner annulus gives
+\[
+ M/w=z^d L_- L_+,\qquad
+ J(z)=\frac{1}{L_-(z)L_-(1/z)} .
+\]
+The factors have the properties in \eqref{eq:factor}. In particular
+\(J\) is positive on \(\T\) and holomorphic and invertible around it.
+Let \(\alpha_j=\|f_j-f\|_r\to0\), using convergence on a larger
+compact subdisk. In \(\mathcal A_r\) we have
+\begin{equation}\label{eq:linearized}
+ T_j:=J(1-w_j/w)
+  =-z^d\,\frac{L_+}{L_-(1/z)}(f_j-f)
+       + O(\eps_j+\alpha_j^2).
+\end{equation}
+This follows by analytic substitution as in Lemma~\ref{lem:match}.
+The parameter functions \(E_j\) have \(\mathcal A_r\) norm
+\(O(\eps_j)\) by Cauchy's estimate. No derivative bound at \(\T\)
+is used.
+
+Set \(\omega_j=\eps_j+\alpha_j^2\) and decompose
+\(T_j=T_j^{\le0}+T_j^{>0}\) by Laurent powers.
+In the leading term of \eqref{eq:linearized} the factor multiplying
+\(z^d\) is holomorphic in the disk. Since \(d\ge1\), this term has
+only strictly positive powers. Thus
+\(\|T_j^{\le0}\|_r\lesssim \omega_j\).
+
+\noindent\textbf{Step 2. The one-sided boundary inequality.}
+On \(\T\) we have \(w_j(z)\in F_{(z,E_j(z))}(\D)\) by
+\eqref{eq:motion}, so \(|w_j|\le1+C\eps_j\) by \eqref{eq:parameter}.
+Since \(J>0\) and \(|w|=1\) on \(\T\),
+\[
+ \Rea T_j=J(1-\Rea(w_j/w))\ge -C\eps_j
+                    \qquad\text{on }\T.
+\]
+By the bound on the nonpositive coefficients,
+\(\Rea T_j^{>0}+C'\omega_j\) is nonnegative on \(\T\) and hence
+on \(\E\). Its mean on \(\T\) is \(C'\omega_j\), since
+\(T_j^{>0}(0)=0\). This mean bounds the modulus of every Fourier
+coefficient. The positive coefficients of \(T_j^{>0}\) are twice
+the corresponding coefficients of the real part, so each has modulus
+at most \(2C'\omega_j\). Summing with weights \(r^\ell\) yields
+\(\|T_j\|_r\lesssim \omega_j\).
+The coefficient of \(f_j-f\) in \eqref{eq:linearized} is invertible
+in \(\mathcal A_r\). Since \(\alpha_j\to0\), we can absorb the
+quadratic term for large \(j\), obtaining
+\[
+                   \alpha_j\lesssim\eps_j+\alpha_j^2,
+               \qquad\text{so}\qquad \alpha_j\lesssim\eps_j .
+\]
+It follows that \(\omega_j=O(\eps_j)\). For large fixed \(C''\),
+\(H_j=1+T_j^{>0}/(C''\eps_j)\) has positive real part and \(H_j(0)=1\).
+The nonpositive series and its derivative are \(O(\eps_j)\) on
+\(|z|\ge r_1>r\). For the positive powers we use Schwarz--Pick in
+the form \(|H_j'|\le2\Rea H_j/(1-|z|^2)\).
+Differentiating \(w_j=w(1-T_j/J)\) now proves \eqref{eq:perturb}.
+\end{proof}
+
+The following estimate is uniform in the radius \(0<s<1\).
+For the principal square root we have
+\(\Rea\sqrt{H_j}\ge |H_j|^{1/2}/\sqrt2\). Since the left side
+has mean one on \(|z|=s\),
+\begin{equation}\label{eq:weakL}
+     m\{t:|H_j(se^{it})|>B\}\le \sqrt{2/B}
+                                   \qquad(B>0).
+\end{equation}

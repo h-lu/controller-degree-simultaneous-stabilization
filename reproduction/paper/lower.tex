@@ -1,0 +1,242 @@
+\section{Spherical area and the lower bound}\label{sec:lower}
+To bound the controller degree from below, we will integrate the
+square of the controller's spherical derivative over a thin annulus.
+The estimates so far concern the lift. We use the parameter dependence
+in Lemma~\ref{lem:cover} to pass from the lift back to the controller
+without a degree bound on the perturbed plants.
+
+\subsection{Inverse branches over a compact part of the fiber}
+Let \(\zeta=e^{it}\), \(z=(1-d)\zeta\), and
+\(x=F_z^{-1}(w(z))\). Take an angle satisfying
+\(\sup_\alpha Y_{\alpha,t}(x)\le C\) as in Corollary~\ref{cor:good}.
+Write \(l(z')=F_{z'}(w(\zeta))\) in the chart based at \(\zeta\).
+For an inverse branch near \(x\), we will estimate the parameter
+derivatives separately from the \(O(d)\) derivative along the fiber.
+
+\begin{lemma}\label{lem:inverse}
+There is \(\kappa>0\) such that for \(|x'-x|\le\kappa d\),
+\(x'\in\D\), the point \(y_0=\pi_\zeta(x')\) stays bounded and
+away from the punctures. Let \(L(\lambda,y)\) be the inverse of
+\(\pi_\lambda\) continued from \(L((\zeta,0),y_0)=x'\).
+It is defined on a fixed-size neighborhood of \(((\zeta,0),y_0)\).
+For \(\lambda=(z,E)\) with \(\|E\|\le d\) and \(y\) in a smaller
+fixed neighborhood of \(y_0\),
+\begin{equation}\label{eq:inverse}
+ \partial_z L=l'(\zeta)+o(1),\qquad
+ \|\partial_E L\|\le C,\qquad |\partial_y L|\le C d
+\end{equation}
+uniformly. At \(y=h_\lambda(y_0)\), \(L(\lambda,y)=F_\lambda(x')\).
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:depth}, \(1-|x|\asymp d\).
+Choosing \(\kappa\) small keeps \(1-|x'|\asymp d\) and
+\(|x'-\xi_\alpha(t)|\asymp|x-\xi_\alpha(t)|\) for every \(\alpha\).
+Thus \eqref{eq:height} and \eqref{eq:heightlog} keep \(y_0\)
+bounded and uniformly separated from the punctures. On a disk
+of fixed radius about \(y_0\) avoiding the punctures, let \(k\)
+be the branch of \(\pi_\zeta^{-1}\) taking \(y_0\) to \(x'\).
+Schwarz--Pick gives \(|k(y)-x'|\le C d\) on a smaller concentric
+disk. For parameters in a fixed small neighborhood and \(y\) near
+\(y_0\), we can therefore write the continued branch as
+\begin{equation*}\tag{\theequation a}\label{eq:branch}
+                   L(\lambda,y)=F_\lambda(k(h_\lambda^{-1}(y))).
+\end{equation*}
+This formula gives a continuous local inverse, which is holomorphic
+by the covering property. At \(y=h_\lambda(y_0)\) it gives
+\(F_\lambda(x')\).
+
+Since \(|x'-w(\zeta)|=O(d)\), the argument of \(F_\lambda\) differs
+from \(w(\zeta)\) by \(O(d)\). On a sufficiently small fixed product
+neighborhood, \eqref{eq:chords} bounds the image chord by \(O(d^{1/2})\).
+Thus \(L(\lambda,y)-F_\lambda(w(\zeta))=o(1)\) there uniformly.
+Cauchy's formula on smaller fixed neighborhoods gives the first two
+estimates in \eqref{eq:inverse} when \(|z-\zeta|+\|E\|\le2d\).
+
+For these parameters \eqref{eq:chords} improves the bound on the
+image chord to \(O(d^{1-Cd})=O(d)\). The neighborhood in \(y\) still
+has fixed size. Since \(F_\lambda(w(\zeta))\) is independent of \(y\),
+Cauchy's formula in \(y\) gives the last estimate.
+\end{proof}
+
+\subsection{Perturbations of unrestricted degree}\label{sec:area}
+We prove a local bound implying both lower estimates in
+Theorem~\ref{thm:sharp}.
+For a critical \(V\) satisfying \eqref{eq:separation}, there are
+\(c,\eps_0>0\) such that every controller \(K\) stabilizing
+\(\widetilde V\) satisfies
+\begin{equation}\label{eq:degreearea}
+            \deg K\ge c/\eps,\qquad
+            0<\eps=\|\widetilde V-V\|_{\E}<\eps_0 .
+\end{equation}
+Here the norm is the row norm in \eqref{eq:distance}.
+
+\begin{proof}
+Suppose otherwise. Then there are families \(V^{(j)}=V+E_j\)
+with \(\eps_j=\|E_j\|_{\E}\downarrow0\) and stabilizing controllers
+\(K_j\) for \(V^{(j)}\) such that \(\eps_j\deg K_j\to0\).
+By criticality and \eqref{eq:separation}, every row of \(V\) has
+a partner in \(\D\), as observed before Corollary~\ref{cor:normal}.
+After we divide each controller column by its first row product for
+\(V^{(j)}\), that corollary gives a locally uniformly convergent
+subsequence. In the coordinates of Proposition~\ref{prop:perturb}
+we therefore have \(f_j\to f\) locally uniformly in \(\D\).
+
+\noindent\textbf{Step 1. A set of angles on each circle.}
+Fix \(B\) so that \(\sqrt{2/B}\le1/4\) in \eqref{eq:weakL}.
+For a large constant \(A\) depending on \(B\), we compare the lifts
+on each circle at depth \(A\eps_j\le d\le2A\eps_j\).
+Write \(\zeta=e^{it}\), \(z=(1-d)\zeta\) and \(x=F_z^{-1}(w(z))\).
+For all large \(j\) and every such \(d\), Corollary~\ref{cor:good}
+and \eqref{eq:weakL} give
+\[
+ m\{t:\sup_\alpha Y_{\alpha,t}(x)\le C,\ |H_j(z)|\le B\}
+                 \ge 1-\tfrac14-\tfrac14=\tfrac12 .
+\]
+The set of angles may depend on \(d\). At each of these points
+\(\eps_j/d\le1/A\), so \eqref{eq:perturb} and Cauchy's estimate
+for \(E_j\) in \(\D\) give
+\begin{equation}\label{eq:dercontrol}
+ |w_j-w|\le C_B\eps_j,\qquad
+ |w_j'-w'|+\|E_j'\|\le C_B/A .
+\end{equation}
+Write \(\lambda=(z,E_j(z))\) and \(x'=F_\lambda^{-1}(w_j(z))\).
+Then
+\[
+               |F_\lambda(x')-F_\lambda(x)|\le C_B\eps_j
+\]
+by \eqref{eq:dercontrol} and \eqref{eq:parameter}.
+The lower bound for the chord
+in \eqref{eq:chords} gives
+\[
+       |x'-x|\le C(C_B d/A)^{1/(1+C d)} .
+\]
+Since \(d^{-Cd/(1+Cd)}\) stays bounded as \(d\to0\), we can make
+this at most \(\kappa d\) by choosing \(A\) sufficiently large and
+then \(j\) sufficiently large, uniformly over the indicated radii.
+
+\noindent\textbf{Step 2. Spherical derivative.}
+Put \(y_0=\pi_\zeta(x')\). By \eqref{eq:motion},
+\[
+ f_j(z)=\pi_\lambda(w_j(z))=\pi_\lambda(F_\lambda(x'))
+       =h_\lambda(y_0).
+\]
+The branch from Lemma~\ref{lem:inverse} thus takes
+\((\lambda,f_j(z))\) to \(w_j(z)\). By local uniqueness the identity
+\(w_j(z')=L((z',E_j(z')),f_j(z'))\) holds near \(z\).
+Differentiating along this parameter curve at \(z\) gives
+\[
+      (\partial_y L) f_j'
+             = w_j'-\partial_z L-(\partial_E L)E_j'.
+\]
+Since \(w\) extends across \(\T\), \(w'(z)=w'(\zeta)+O(d)\).
+By \eqref{eq:inverse} and \eqref{eq:dercontrol} the right-hand side
+is \(w'(\zeta)-l'(\zeta)+O_B(1/A)+o(1)\). The leading term has
+modulus bounded away from zero by \eqref{eq:slope}. We first take
+\(A\) large enough to control the \(O_B(1/A)\) term and then \(j\)
+large enough to control the \(o(1)\) term. Since
+\(|\partial_y L|\le C d\), we obtain \(|f_j'|\gtrsim1/d\).
+
+At these points \(f_j(z)=h_\lambda(y_0)\) is bounded, and so is the
+column \(u_j=c_\lambda+b_\lambda f_j\). The derivatives of the two
+basis columns along the parameter curve are bounded by
+\eqref{eq:dercontrol}. Thus in \(\det(u_j,u_j')\) the terms from
+differentiating the basis are bounded, while the coefficient of
+\(f_j'\) is \(\det(c_\lambda,b_\lambda)=1\). It follows that
+\[
+        K_j^\#=\frac{|\det(u_j,u_j')|}{\|u_j\|^2}
+             =\frac{|f_j'+O(1)|}{\|u_j\|^2}\gtrsim 1/d .
+\]
+This identity also holds at poles by changing projective chart.
+
+\noindent\textbf{Step 3. Spherical area.}
+A nonconstant rational map of degree \(N\) covers the sphere \(N\)
+times counting multiplicities. Thus \(\int_\C (K_j^\#)^2\,dA=\pi\deg K_j\)
+for Euclidean area \(dA\), with both sides zero for a constant map.
+On every circle of radius \(1-s\) in the annulus, the bound
+\(K_j^\#\gtrsim1/s\) holds on at least half the angles. Since
+\(1-s\) is bounded away from zero, integration in polar coordinates gives
+\[
+           \pi\deg K_j\gtrsim
+                \int_{A\eps_j}^{2A\eps_j}\frac{\dd s}{s^2}
+                     \gtrsim\eps_j^{-1}.
+\]
+This contradicts \(\eps_j\deg K_j\to0\).
+\end{proof}
+
+Only the controller enters the area integral. The Cauchy estimate
+in \eqref{eq:dercontrol} uses only the uniform norm of the perturbation,
+so its degree is unrestricted. For large \(n\), \eqref{eq:degreearea}
+gives \(\Delta_n(V)\gtrsim1/n\). For the radial family,
+\(\|V_r-V\|_{\E}\le C(1-r)\) gives the radial lower bound as
+\(r\uparrow1\).
+
+\subsection{Simultaneous stabilization of proper subfamilies}\label{sec:subfamilies}
+We use \eqref{eq:slope} to study what happens when we add a row
+to a critical family satisfying \eqref{eq:separation}.
+
+\noindent\textbf{Step 1. Adding a row to a critical family.}
+Let \(V\) be such a family and \(u\) any solution on \(\D\).
+We claim that any additional rational row
+with a direction distinct from all the others on a nonempty open arc
+has product with \(u\) vanishing arbitrarily close to that arc.
+We may shorten the arc to avoid poles and work in the normalization
+\eqref{eq:coordinate}. The new forbidden value is then a holomorphic
+section \(y(z)\in X_z\) near an ordinary point \(\zeta\) of the arc.
+
+In the fiber over \(\zeta\), inverse images of \(y(\zeta)\) accumulate
+at every \(\xi\in\T\). Indeed each cap \(\D\cap D(\xi,r)\) contains points outside
+all the disks \(\{Y_\alpha>1\}\). Otherwise the connected cap would
+lie in just one disk by Lemma~\ref{lem:horoballs}. The closure of
+the cap contains an arc of \(\T\), whereas the closed disk meets
+\(\T\) at only one point. Choose one point outside all the disks in
+each shrinking cap. By \eqref{eq:heightlog} their projections stay in
+a compact subset of \(X_\zeta\), on which the hyperbolic distance to
+\(y(\zeta)\) is bounded. Join each projection to \(y(\zeta)\) by a
+path of uniformly bounded hyperbolic length. Lifting from the chosen
+points gives preimages of \(y(\zeta)\) at bounded hyperbolic distance
+from them, so these preimages also tend to \(\xi\).
+
+\noindent\textbf{Step 2. Zeros near the arc.}
+Take \(x_j\to\xi=w(\zeta)\) with \(\pi_\zeta(x_j)=y(\zeta)\).
+On a fixed disk about \(y(\zeta)\) avoiding the punctures, let
+\(k_j\) be the inverse branch with \(k_j(y(\zeta))=x_j\).
+As in \eqref{eq:branch}, the holomorphic lifts of \(y(z)\) through
+these points are
+\[
+                     l_j(z)=F_z(k_j(h_z^{-1}(y(z)))) .
+\]
+For \(z\) in a sufficiently small closed disk about \(\zeta\),
+the arguments of \(k_j\) lie in a compact subdisk. Schwarz--Pick
+bounds the hyperbolic distance of the images from \(x_j\) uniformly,
+so the images tend uniformly to \(\xi\). Joint continuity gives
+\(l_j(z)\to l(z)=F_z(\xi)\) uniformly there.
+By \eqref{eq:slope}, \(w-l\) has a simple zero at \(\zeta\).
+Rouch\'e's theorem gives zeros of \(w-l_j\) tending to \(\zeta\).
+
+These zeros lie inside \(\T\). Indeed on \(\T\) the lift \(w\) is
+on the boundary, and immediately outside it is exterior to \(G_z\).
+For the latter assertion, at \(z=(1+d)\zeta'\) the leading term
+in \eqref{eq:slope} points strictly outward, uniformly for
+\(\zeta'\) near \(\zeta\). If \(w(z)=F_z(x)\) with \(x\in\E\),
+then \eqref{eq:chords} would give
+\(x-w(\zeta')=w(z)-F_z(w(\zeta'))+o(d)\), which contradicts
+\(|x|\le1\). At each of the resulting interior zeros the projection
+of \(w\) equals \(y(z)\), so the product of the added row with \(u\)
+vanishes, as claimed.
+
+\noindent\textbf{Step 3. The proper subfamilies.}
+Every proper subfamily inherits the open solution and the separation
+condition. If it has at least three members and admits no strict
+column, it is critical. Applying the claim to a deleted row contradicts
+the original open solution.
+
+For two rows we normalize by the first and, after a sign adjustment,
+take a real holomorphic logarithm of the second product.
+We interpolate this logarithm by a real polynomial to the orders of
+all zeros of \(D_{12}\) in \(\D\). The signed exponential of that
+polynomial agrees with the original product modulo \(D_{12}\) at
+each such zero. Hence \eqref{eq:coordinate} gives a holomorphic
+solution across \(\E\), as \(D_{12}\ne0\) on \(\T\).
+A single row has a B\'ezout column. In both cases
+Section~\ref{sec:strict} gives a proper rational stabilizer.

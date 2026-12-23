@@ -1,0 +1,37 @@
+# Sources and conventions
+
+The numbers refer to the bibliography of *Controller degree at the boundary of simultaneous stabilization*. Page numbers for manuscripts refer to the versions indicated here. The check covers the statements used in the article, the bibliography and the hypotheses at the point of use. It does not establish priority or reproduce all proofs in the literature. The offline PDF check compares link destinations with the TeX input. It does not test the availability of remote servers.
+
+## Analytic results used in the proofs
+
+**[1] Ahlfors and Bers.** [Original paper, Theorem 11, p. 403](https://www.cimat.mx/~mmoreno/teaching/fall10/AhlforsBers.pdf#page=20) and [journal record](https://doi.org/10.2307/1970141). The passage was checked in the indexed scan and against the precise modern formulation in [9]. The normalized solution of the plane Beltrami equation depends holomorphically on finite-dimensional parameters when the coefficient does so in the essential supremum norm. In Lemma 4.1 the pullback is by the fixed central cover. Reflection uses the coefficient at the involuted parameter, followed by conjugation. The coefficient vanishes at the base parameter. The domain normalization, the gluing of germs and the single-valued lift are arguments in the article.
+
+**[7] Chirka.** [PDF, pp. 5–7](https://arxiv.org/pdf/1204.0691#page=5), including (4) and Proposition 2. The bibliography follows the title on the PDF. With disk density $2/(1-|z|^2)$, the reciprocal density at $-1$ in the plane punctured at $0,1$ is $C_{0,1}=\Gamma(1/4)^4/(4\pi^2)<5$. Equation (2.4) uses the disk estimate at the center after rescaling. Corollary 2.3 uses the reciprocal of $C_{0,1}$. The numerical interval in the checks encloses the displayed gamma expression. The identification with the density comes from the analytic formula.
+
+**[9] El Emam and Sagman.** [Theorem A, p. 1, version 2](https://arxiv.org/pdf/2410.06175v2#page=1). Only the classical case $l=0$ is relevant. Use the plane, exponent $3$ and coefficient norm less than $1/N_3$, where $N_3$ is the Beurling transform norm on $L^3$. The parameter neighborhoods can be made this small. Local $W^{1,3}$ control gives continuous point evaluation. The application needs no higher regularity of the reflected coefficient.
+
+**[11] Nehari.** [Journal record](https://doi.org/10.2307/1969670), with the classical one-variable formulation also discussed [here, p. 1](https://arxiv.org/pdf/1107.0175#page=1). The manuscript uses the distance to bounded analytic functions, projecting to strictly negative modes. Proposition 5.2 proves the needed identity by polynomial factorization and Hahn–Banach, then proves norm attainment for the particular symbol. No inference from a higher-dimensional version is required. The historical article was checked bibliographically.
+
+## Control conventions
+
+**[5] Blondel, Gevers, Mortini and Rupp.** Authors' version, [Theorem 3.2, p. 7](https://perso.uclouvain.be/michel.gevers/PublisMig/Blondel-etal-SIAM94.pdf#page=7) and [Theorem 3.8, p. 10](https://perso.uclouvain.be/michel.gevers/PublisMig/Blondel-etal-SIAM94.pdf#page=10), with the [SIAM publication](https://epubs.siam.org/doi/10.1137/S0363012991218815). Negative feedback gives a plus sign in the scalar product of numerator and denominator pairs. The article uses denominator-first coordinates and verifies all four internal transfers and properness directly in Section 2.1.
+
+**[6] Brinsmead and Anderson.** [Printed pp. 220–221, formulas (7)–(10)](https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/545d4be4-538b-4f95-aa13-98efcb6240dd/content#page=4). The coprime version in the indexed original uses a normalized graph column and its complementary row. In the scalar case the singular value is the absolute determinant of two normalized rows. The winding test uses their Hermitian product. A change of orientation or complex conjugation preserves the test for *zero* winding. Section 2.2 accounts for nonnormalized representatives by spectral factorization and proves the local comparison with the uniform row norm.
+
+**[13] Vinnicombe.** [IEEE publication record](https://doi.org/10.1109/9.237648). This is the attribution for the metric. The displayed coprime formula is checked in [6]. No stability-radius theorem from [13] is used.
+
+## Scope and earlier results
+
+**[2] Bergweiler and Eremenko.** [Sections 5–6](https://arxiv.org/pdf/1111.2296). The comparison concerns covering constructions for functions with specified preimages of zero and one and the corresponding subgroups of the twice-punctured plane. No extremal constant from that paper is substituted for a controller degree.
+
+**[3] Bertilsson and Blondel.** [Electronic full text, Example 4 and Theorem 3](https://scholar.lib.vt.edu/ejournals/JMSEC/v6n3/79229.pdf#page=12). The bounded-order observation concerns the coefficient set at fixed orders. The second result concerns the complement of a countable union of semialgebraic feasible sets in a particular three-parameter family. The statement in the introduction is about real parameter sets.
+
+**[4] Blondel and Gevers.** [Authors' manuscript, Definition 4 and Theorem 9](https://perso.uclouvain.be/vincent.blondel/publications/94BG-simstab.pdf#page=9) and [published record](https://doi.org/10.1007/BF01211744). For each fixed input size their definition asks for one finite logical expression in the input entries, with rational operations and comparisons. Section 1.1 keeps this quantifier. The proof of Theorem 9, including its factorization on pp. 17–18, gives the pair used in Corollary 2.3. That proof initially leaves equality at the endpoint aside.
+
+**[8] Cui and Lindquist.** [Proposition 2, p. 2, condition (iii)](https://arxiv.org/pdf/2405.13440#page=2). For the whole affine segment the authors impose an additional avoidance condition on the ratio of two endpoint units. This serves to distinguish a continuum of plants from a list of individual plants. No sufficiency claim for the segment is used in the proof.
+
+**[10] Eremenko.** [Author's version of August 3, 2012, pp. 6–7](https://www.math.purdue.edu/~eremenko/dvi/control2.pdf#page=6). Theorem 1 uses a chart without common poles and no triple coincidences. Formula (5) records the additional contact condition at a triple coincidence. Only these comparisons are cited. The searchable text of the subsequent symmetric example in that version differs from [4], [7] and [12] on the threshold. The article derives its own normalization from [7]. For $g(0)=0$, $g'(0)=1$, the transform $(g+\beta)/(g-\beta)$ has derivative $-2/\beta$ at zero. The curvature $-1$ bound on $D_R$ therefore reads $2\beta_*/\beta\le 2/R$. This also fixes the direction of the inequality. No assertion about the typography of other versions is intended.
+
+**[12] Toker.** [Author's deposited copy, Section III, pp. 432–433, Theorem 2](https://pure.tue.nl/ws/files/4262652/605257.pdf#page=4) and [IEEE record](https://doi.org/10.1109/9.486644). The stated conclusion is divergence of minimum order on approach from above for a stable compensator. Adding the zero plant imposes stability. Dilation and constant rescaling preserve degree. The two-sided rate in Corollary 2.3 follows from Theorem 1.2 in the present manuscript.
+
+The subject codes use the [MSC 2020 scheme](https://zbmath.org/static/msc2020.pdf) for feedback stabilization, approximation in the complex plane, maximum principles and Fuchsian groups.

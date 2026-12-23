@@ -1,0 +1,494 @@
+\section{Rational controllers after a loss of radius}\label{sec:effective}
+We first prove Theorem~\ref{thm:effective}. The main issue is that a
+holomorphic column of moderate size can have a row product exponentially
+close to zero. We estimate the distribution of the small values and
+use the same interpolation nodes for both components of the column.
+
+\subsection{Uniform bounds at the origin}
+We divide the range of radii into finitely many intervals. On each
+we either construct a column of bounded degree or use
+Lemma~\ref{lem:anchor} to bound the data at zero. A row with no partner
+in \(D_q\) may first meet another row on \(|z|=q\).
+For any solution on a larger disk, the signs \(\sigma_i\) at zero
+must also be attainable at both real endpoints, so we require
+\begin{equation}\label{eq:endpoints}
+ \forall x\in\{-q,q\}\quad\exists c_x\in\R^2\quad
+ \forall i\in\{1,\ldots,p\},\qquad \sigma_i v_i(x)c_x>0.
+\end{equation}
+
+\begin{lemma}\label{lem:edge}
+Suppose \(j\) has no partner in \(D_q\), and
+\eqref{eq:edge} and \eqref{eq:endpoints} hold. There is a strict
+column at radius \(q\) with the given signs.
+\end{lemma}
+
+\begin{proof}
+After rescaling to \(q=1\), we seek \(u=\lambda b_j+h c_j\).
+Its product with \(v_j\) is \(h\), which we choose zero-free and of
+sign \(\sigma_j\) on the real diameter. For \(i\ne j\), \(v_i b_j\)
+has no zeros in \(\D\). Thus if \(h\) is uniformly small, cancellation
+can occur only near the finite set \(Z\subset\T\) of collisions with
+row \(j\). We first locate the possible scales of cancellation, then
+choose the phase of \(h\) to rule it out.
+
+\noindent\textbf{Step 1. The scales at a collision.} Near \(a\in Z\), put \(t_a=1-\bar a z\).
+For each row meeting \(j\) there, \(v_i(a)c_j(a)\ne0\), and the
+values to be avoided by \(h\) are
+\begin{equation}\label{eq:edgepower}
+ -\lambda\,\frac{v_i b_j}{v_i c_j}
+      =c_{ai}\,t_a^{m_{ai}}\big(1+O(t_a)\big),\qquad c_{ai}\ne0,\quad m_{ai}\ge1 .
+\end{equation}
+At a real \(a\), all the \(c_{ai}\) have sign \(-\sigma_j\).
+Indeed \(\lambda v_i b_j\) has sign \(\sigma_i\) up to the endpoint
+from within, and the proportionality factor \(v_i(a)c_j(a)\) has
+sign \(\sigma_i\sigma_j\) by \eqref{eq:endpoints}.
+
+Choose angles \(\theta_a\) different modulo \(2\pi\) from all
+\(\arg c_{ai}\), taking \(\theta_a=\arg\sigma_j\) at real points
+and conjugate choices elsewhere. Fix \(0<\alpha<1\) so small that
+each angular gap exceeds \(\alpha\pi/2\).
+To locate a possible cancellation for a small parameter \(e^{-L}\),
+we measure distance on the scale \(y=-L^{-1}\log|t_a|\).
+At a given \(a\), suppress its index and order the distinct exponents
+as \(m_1>\cdots>m_s\). Put
+\[
+ p_k=m_k-m_{k+1}\ (k<s),\qquad p_s=m_s-\alpha .
+\]
+We choose \(0=d_0<d_1<\cdots<d_s\) successively so that
+\[
+ G(y)=1+\sum_{k=1}^s p_k\min(y,d_k)
+\]
+meets each line \(m_k y\) exactly once, in \((d_{k-1},d_k)\).
+We start with \(G(0)=1\). At stage \(k\), the graph starts above
+\(m_k y\) and has slope \(m_k-\alpha\) until the next breakpoint.
+We place \(d_k\) just beyond the crossing, while the graph is still
+above \(m_{k+1}y\) if \(k<s\). This is possible because the crossing
+occurs at positive \(y\). All later slopes are smaller, so the graph
+cannot meet \(m_k y\) again.
+
+\noindent\textbf{Step 2. A single function with the prescribed phases.}
+Restore the index \(a\) and choose equal scales at conjugate points.
+By polynomial interpolation there is a real polynomial \(P\) such that
+the argument of
+\[
+ \sigma_j e^{P(a)}
+       \prod_{b\in Z\setminus\{a\}}t_b(a)^{\sum_k p_{bk}}
+\]
+is \(\theta_a\) at each \(a\in Z\). Here and below we take powers
+using the logarithm in the right half-plane. We prescribe \(\Ima P(a)\)
+modulo \(2\pi\) at one point of each nonreal pair and use conjugate
+values at the other. At real points the product of the powers is
+positive, so we can take \(P(a)=0\). For \(L>0\) set
+\[
+ h_L(z)=\sigma_j e^{-L+P(z)}
+             \prod_{a\in Z}\prod_k (t_a+e^{-Ld_{ak}})^{p_{ak}} .
+\]
+These functions are real, holomorphic and zero-free near \(\E\),
+and tend uniformly to zero on \(\E\).
+
+\noindent\textbf{Step 3. Exclusion of cancellation.}
+Take \(h=h_L\). If some product with \(i\ne j\) vanishes on \(\E\)
+for arbitrarily large \(L\), we can fix \(i\) and pass to a sequence
+of zeros tending to an \(a\in Z\) with \(v_i(a)b_j(a)=0\).
+At each zero \(t_a\ne0\), so \(y=-L^{-1}\log|t_a|\) is finite and
+eventually positive. Since \(\Rea t_a\ge0\),
+\(|t_a+e^{-Ld_{a\ell}}|\asymp\max(|t_a|,e^{-Ld_{a\ell}})\).
+Comparing logarithms of moduli in \eqref{eq:edgepower} now gives
+\(G(y)-m_k y=O(1/L)\) for the relevant exponent \(m_k\).
+As \(G\) is eventually constant, \(y\) stays bounded and hence tends
+to the unique crossing in \((d_{k-1},d_k)\). At that scale,
+\[
+ (t_a+e^{-Ld_{a\ell}})^{p_{a\ell}}\sim
+ \begin{cases}
+ e^{-Ld_{a\ell}p_{a\ell}},&\ell<k,\\
+ t_a^{p_{a\ell}},&\ell\ge k .
+ \end{cases}
+\]
+Since \(\sum_{\ell\ge k}p_{a\ell}=m_k-\alpha\), the argument of
+\(h_L/t_a^{m_k}\) equals \(\theta_a-\alpha\arg t_a+o(1)\) modulo \(2\pi\).
+Since \(|\arg t_a|\le\pi/2\), the angular gap from \(\arg c_{ai}\)
+rules out equality for large \(L\). At zero \(h_L\) has sign
+\(\sigma_j\), and its smallness preserves the other signs by
+\eqref{eq:edge}.
+\end{proof}
+
+By Section~\ref{sec:strict} we can approximate the strict column of
+Lemma~\ref{lem:edge} by a polynomial column with rational coefficients,
+preserving strictness at \(q\) and the signs at zero. By compactness
+this column is strict at some rational \(q'>q\).
+For algebraic data we can thus find such a pair by enumerating
+columns \(u\) and radii \(q'\), testing
+\(\sigma_i v_i(0)u(0)>0\) and the absence of zeros of each
+\(v_i u\) on \(\overline{D_{q'}}\) by real algebraic arithmetic.
+
+\begin{proposition}\label{prop:reduction}
+Fix \(V,a,b\) as in Theorem~\ref{thm:effective}.
+There is \(C=C(V,a,b)\ge1\), computable for algebraic data, with
+the following property. For every \(R\in[a,b]\) and every sign vector
+\(\sigma\) realized at zero by a solution of \(W_V(R)\), at least
+one of the following holds. In either alternative the column \(u\)
+satisfies \(\sigma_i v_i(0)u(0)>0\) for all \(i\).
+
+\emph{(i)} For every \(0<\delta\le1/2\) there is an integer polynomial
+column \(u\) satisfying \eqref{eq:avoid} for \(V_{R(1-\delta)}\).
+Its degree is at most \(C\), and each coefficient has bit length
+at most \(C\log(2/\delta)\).
+
+\emph{(ii)} There is a real holomorphic solution \(u\) for \(V\)
+on \(D_R\) with
+\begin{equation}\label{eq:anchor}
+       \|u(0)\|\le C,\qquad |v_i(0)u(0)|\ge C^{-1}\quad(1\le i\le p).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Partition \((a/2,b]\) at the collision moduli in that interval.
+Fix \(R\) in one of the intervals \(q<R\le Q\) and a sign vector
+realized by a solution on \(D_R\). Then
+\[
+      \exists c\in\R^2\quad \sigma_i v_i(0)c>0\quad(1\le i\le p)
+\]
+and \eqref{eq:endpoints} hold because \(0,\pm q\in D_R\).
+The two cases depend on the rows without a partner in \(D_Q\).
+
+\noindent\textbf{Case 1.} Some \(j\) without a partner in \(D_Q\)
+satisfies \eqref{eq:edge}. For any \(0<\delta\le1/2\), let
+\(r=R(1-\delta)\).
+For \(i\ne j\), every root of \(v_i b_j\) has modulus at least \(Q\),
+hence distance at least \(Q\delta\) from \(\overline{D_r}\).
+By factorization, \(|v_i b_j|\ge c_0\delta^M\) there for a fixed
+\(c_0>0\) and integer \(M\ge1\). For small fixed \(c'>0\) the column
+\[
+             u=\lambda b_j+\sigma_j c'\delta^M c_j
+\]
+has the prescribed signs and \(\min_i|v_i u|\ge c''\delta^M\)
+on \(\overline{D_r}\), since the \(v_i c_j\) are uniformly bounded.
+The degree and coefficients of \(u(rz)\) are uniformly bounded.
+We round its coefficients to a dyadic grid of mesh \(2^{-m}\),
+allowing one extra mesh unit in the constant term of \(Y\) if needed
+to ensure \(Y(e)\ne0\). The row products on \(\E\) change by
+\(O(2^{-m})\), which we can keep below \(c''\delta^M/2\) with
+\(m=O(\log(2/\delta))\). Multiplying by \(2^m\) gives the required
+integer column for \(V_r\).
+
+\noindent\textbf{Case 2.} Every unpaired row in \(D_Q\) fails
+\eqref{eq:edge}. To apply Lemma~\ref{lem:anchor},
+we look for \(s<R\) such that every unpaired row
+in \(D_s\) fails \eqref{eq:edge}. Some pair must then meet in \(D_s\).
+Otherwise the kernel lines at zero would be distinct, and the
+nonempty open cone of prescribed signs would have a boundary ray on
+one of them, giving \eqref{eq:edge}.
+
+If every unpaired row in \(D_q\) fails \eqref{eq:edge}, we take
+\(s=q\). Otherwise Lemma~\ref{lem:edge} and the approximation
+following it give a fixed polynomial column with the prescribed
+signs, strict at some \(q'\in(q,Q)\).
+When \(R\le q'\), the uniform positive minimum on
+\(\overline{D_{q'}}\) allows the rounding argument of Case 1 for
+every \(0<\delta\le1/2\). This already gives the integer column for
+\(V_{R(1-\delta)}\). When \(R>q'\), we take \(s=q'\). Exactly the
+same pairs meet in \(D_s\) as in \(D_Q\), since there are no
+collision moduli in \((q,Q)\).
+
+For either choice of \(s\), let \(v_k\) be the first row of
+a colliding pair in \(D_s\). Choose a solution \(u_0\) on \(D_R\) with
+the given signs at zero. Then \(u=\sigma_k u_0/(v_k u_0)\) is defined
+on all of \(D_R\). Its multiplier is positive at zero, so it preserves
+the signs. Since \(v_k(\sigma_k u)=1\) and a simultaneous sign reversal
+in \eqref{eq:edge} merely reverses \(\lambda\), Lemma~\ref{lem:anchor}
+applies to \(\sigma_k u\) on \(D_s\). We use this smaller disk only
+to deduce \eqref{eq:anchor} for \(u\).
+
+Only finitely many intervals and sign choices occur, so the bounds
+are uniform. For algebraic data we compute bounds for every interval and sign
+choice passing the origin and endpoint tests. The search for \(q'\)
+is needed only under the hypotheses of Lemma~\ref{lem:edge}, all
+decidable by algebraic comparisons. We can therefore compute \(C\)
+without testing \(W_V(R)\).
+\end{proof}
+
+\subsection{A common scalar and logarithmic estimates}
+In the holomorphic alternative of Proposition~\ref{prop:reduction}
+we have \eqref{eq:anchor}. We rescale by \(z\mapsto Rz\) and use
+\(v_i,u,U_i\) for the data on \(\D\) until we return to the original
+rows. All bounds are uniform for \(a\le R\le b\). Let \(M>1\) exceed all row norms on
+\(\E\). The nonnegative functions
+\[
+             L_i=\log\frac{M\|u\|}{|U_i|}
+\]
+are independent of any common zero-free multiplier of the column.
+We bound their harmonic majorants on selected circles.
+Write \(\mathcal P_s L\) for the Poisson extension of the trace of
+\(L\) on \(|z|=s\).
+
+\begin{lemma}\label{lem:log}
+For every \(0<d\le1/2\) there is \(s\in[1-d,1-d/2]\) for which
+\begin{equation}\label{eq:excess}
+  0\le \mathcal P_s L_i(z)-L_i(z)\le C\log(2/d)
+                         \qquad(|z|<s,\ 1\le i\le p).
+\end{equation}
+Moreover \(L_i(z)\le C/(1-|z|)\) on \(\D\).
+\end{lemma}
+
+\begin{proof}
+We estimate the Laplacian of a logarithmic norm, compare norms on
+a good circle, and then apply Harnack's inequality at successive radii.
+
+\noindent\textbf{Step 1. A projective derivative bound.}
+Divide \((D_{23},D_{31},D_{12})\) by its polynomial greatest common
+divisor before rescaling and denote the rescaled quotient by
+\((A_1,A_2,A_3)\). The functions \(B_i=A_i U_i\) have no common zero
+and \(B_1+B_2+B_3=0\). The meromorphic function \(F=-B_2/B_1\)
+can take \(0,1,\infty\) only at the roots of \(A_1 A_2 A_3\).
+At a given root at most one of the three values is possible.
+We claim
+\begin{equation}\label{eq:spherical}
+                         F^\#(z)\lesssim (1-|z|)^{-1}.
+\end{equation}
+The distinct roots have a uniform positive separation, since the
+polynomials were rescaled together. Take \(\gamma>0\) so small that
+\(10\gamma<1\) and a disk of radius \(8\gamma\) contains at most
+one distinct root. Put \(h=\gamma(1-|z|)\).
+If \(D(z,h)=\{w:|w-z|<h\}\) contains no root, \eqref{eq:landau}
+gives \eqref{eq:spherical}, since
+\(x(5+|\log x|)/(1+x^2)\le 5/2+\exp(-1)<3\) for \(x>0\).
+
+Otherwise let \(z_0\) be the root. By a fractional linear permutation
+of the three values, send the exceptional value to zero and denote
+the resulting function by \(g\). On \(D(z_0,6h)\) it is holomorphic
+and omits \(1\), with its only zero at \(z_0\). Since \(\log|1-g|\)
+is harmonic and vanishes at \(z_0\), it vanishes somewhere on
+\(|w-z_0|=3h\). On disks of radius \(h\) centered on that circle,
+\(1-g\) omits both \(0\) and \(1\). Integrating the bound from
+\eqref{eq:landau} along the circle gives
+\(|\log|1-g||\le 5(e^{6\pi}-1)\) there. The maximum principle and
+Cauchy's estimate now give \(|g'(z)|\lesssim1/h\).
+The inverse permutation has bounded spherical derivative norm, since
+it is a composition of inversion, a spherical isometry, and
+\(u\mapsto1-u\), whose spherical derivative norm is at most three.
+
+\noindent\textbf{Step 2. Harmonic majorants.}
+For \(\phi=\log\|(B_1,B_2,B_3)\|\) we have
+\[
+                0\le\Delta\phi\lesssim (F^\#)^2 .
+\]
+Indeed where \(B_1\ne0\) we have
+\[
+ \phi=\log|B_1|+\tfrac12\log Q,\qquad
+ Q=1+|F|^2+|1-F|^2,\qquad
+ \Delta\phi=6|F'|^2/Q^2 .
+\]
+The bound extends across the isolated poles by continuity.
+By \eqref{eq:spherical} and
+\(\Delta[-\log(1-|z|^2)]=4/(1-|z|^2)^2\), the function
+\(\phi-C[-\log(1-|z|^2)]\) is superharmonic for large \(C\).
+Comparing it with its harmonic extension from \(|z|=s\) gives
+\[
+              \mathcal P_s\phi-\phi\le C\log(1/(1-s^2)).
+\]
+If \(D_{12}A_1A_2\) has degree \(N_0\), choose
+\(s\in[1-d,1-d/2]\) at distance at least \(d/(8N_0+8)\) from the
+modulus of every root. The excluded intervals have total length
+less than \(d/4\). On this circle we have
+\[
+ u=\mat{v_1\\v_2}^{-1}\mat{B_1/A_1\\B_2/A_2},
+ \qquad \log\|u\|\le\phi+C\log(2/d),
+\]
+since the three polynomials have lower bounds by fixed powers of
+\(d\) times positive constants. Everywhere \(\phi\le\log\|u\|+C\).
+Since \(\log|U_i|\) is harmonic, the difference in \eqref{eq:excess}
+is precisely \(\mathcal P_s\log\|u\|-\log\|u\|\). It is nonnegative
+by subharmonicity. For the upper bound we use the comparison with
+\(\phi\) on the circle in the first term and the reverse comparison
+at the interior point in the second.
+
+\noindent\textbf{Step 3. Growth towards the circle.}
+With \(d=1/8\), \eqref{eq:anchor} and \eqref{eq:excess} bound
+\(\mathcal P_s L_i\) at zero. Harnack's inequality then bounds this
+majorant, and hence \(L_i\), on \(|z|\le3/4\).
+For \(0<t\le1/4\), we use \eqref{eq:excess} with \(d=t^2\).
+Applying Harnack's inequality to the majorant at
+\(r=1-t,\ r'=1-2t\) along a radius of \(D_s\) gives
+\[
+ L_i(r\zeta)
+ \le \frac{(s+r)(s-r')}{(s-r)(s+r')}
+           \big(L_i(r'\zeta)+C\log(2/t)\big),\qquad \zeta\in\T .
+\]
+The fraction decreases with \(s\). At \(s=1-t^2\) it is at most
+\(2(1+4t)\), since after clearing denominators the difference has
+numerator \(t^2(1-t)(12-17t-8t^2)>0\).
+We multiply by \(t\) and iterate at \(t,2t,4t,\ldots\) until we reach
+the compact subdisk. Over the indices with \(2^jt\le1/4\),
+\[
+ \prod_j(1+4\cdot 2^jt)\le \exp(2),\qquad
+ \sum_j2^jt\log(2/(2^jt))
+   \le \tfrac14\sum_{k\ge0}2^{-k}(\log16+k\log2).
+\]
+Thus both the accumulated factor and the sum of the error terms
+are bounded. This bounds \(tL_i((1-t)\zeta)\) uniformly.
+\end{proof}
+
+We no longer need the sign vector and use \(\sigma\) for a scalar
+radius. Take \(d=\delta/2\) in Lemma~\ref{lem:log} and set
+\(\sigma=(1-\delta)/s\), \(L=\log(2/\delta)\).
+Thus \(\delta/2\le1-\sigma\le\delta\). Let \(H\) be holomorphic with
+\(\Rea H=\mathcal P_s\log\|u\|\) and \(\Ima H(0)=0\).
+For \(v_i^s(x)=v_i(sx)\) set
+\begin{equation}\label{eq:normalized}
+ U(x)=e^{-H(sx)}u(sx),\qquad
+ h_i(x)=\log\frac{M}{|v_i^s(x)U(x)|}.
+\end{equation}
+The boundary data for \(\Rea H\) are real analytic, so \(H(sx)\)
+and \(U(x)\) extend holomorphically past \(\T\). We have \(\|U\|=1\) on
+\(\T\) and \(\|U\|\le1\) on \(\E\). Each \(h_i\) is positive
+harmonic and
+\begin{equation}\label{eq:positive}
+       h_i(x)=(\mathcal P_s L_i)(sx)
+                \le C\big((1-|x|)^{-1}+L\big).
+\end{equation}
+
+\subsection{Interpolation with a common denominator}\label{sec:interp}
+We distribute interpolation nodes by a measure whose total mass
+controls the degree. The local mass bound \eqref{eq:arc} will control
+the multiplicities near each point and hence the bit length after
+clearing denominators. Write \(P_x(\zeta)=(1-|x|^2)/|\zeta-x|^2\)
+for the Poisson kernel.
+Take \(A=2\) and define
+\[
+                 d\mu=\Big(A L+\sum_i h_i\Big)\,dm
+\]
+on \(\T\). Equation~\eqref{eq:positive} at zero gives
+\(\mu(\T)\lesssim L\). On any arc \(I\) of angular length \(t\le1\),
+centered at \(\xi\), we have \(P_{(1-t)\xi}\ge 4/(9t)\) on \(I\).
+Therefore
+\begin{equation}\label{eq:arc}
+                         \mu(I)\lesssim 1+tL .
+\end{equation}
+
+Divide the upper semicircle into \(\lceil\pi/\delta\rceil\) equal arcs
+and reflect them onto the lower semicircle. The lengths lie between
+\(\delta/2\) and \(\delta\). Since \(\mu\) is conjugation invariant,
+paired arcs have equal mass. For an arc \(I\) with center \(\xi_I\),
+set \(a_I=(1-\delta/8)\xi_I\).
+Use a finite Blaschke product \(B=P/Q\) given by
+\[
+ B(x)=\prod_I\left(\frac{x-a_I}{1-\bar a_I x}\right)^{m_I},
+ \quad m_I=\left\lceil C_2\mu(I)/\delta\right\rceil,\qquad
+ Q(x)=\prod_I(1-\bar a_I x)^{m_I}.
+\]
+Conjugate nodes have the same multiplicity, so \(P,Q\) are real.
+Summing the multiplicities adds at most one rounding unit per arc,
+so the degree \(N\) of \(B\) satisfies \(N\lesssim L/\delta\).
+For \(|x|\le\sigma\) and \(\zeta\in I\),
+\(|1-\bar a_I x|\le|\zeta-x|+5\delta/8\le3|\zeta-x|\). Hence
+\[
+ -\log\left|\frac{x-a_I}{1-\bar a_I x}\right|
+ \ge \frac{(1-|a_I|^2)(1-|x|^2)}{2|1-\bar a_I x|^2}
+ \ge\frac{\delta}{144}P_x(\zeta).
+\]
+Taking \(C_2=144\) and integrating over the arcs gives
+\begin{equation}\label{eq:blaschke}
+             -\log |B(x)|\ge A L+\sum_i h_i(x)
+                                  \qquad(|x|\le\sigma).
+\end{equation}
+
+For the normalized column \(U\) in \eqref{eq:normalized}, we
+interpolate both components at the same nodes by setting
+\begin{equation}\label{eq:integralB}
+ U_N(x)=\frac{1}{2\pi\ii}\int_{\T}
+      \frac{U(\xi)}{\xi-x}\left(1-\frac{B(x)}{B(\xi)}\right)\dd\xi .
+\end{equation}
+After multiplication by \(Q(x)\), the numerator
+\(Q(x)-P(x)/B(\xi)\) vanishes at \(x=\xi\). Dividing out \(\xi-x\)
+leaves a polynomial in \(x\) of degree at most \(N-1\). Thus \(Q U_N\)
+is a polynomial column of that degree or less, real by symmetry.
+By Cauchy's formula the error in \eqref{eq:integralB} has a factor
+\(B(x)\), so both components interpolate to multiplicity \(m_I\) at
+each \(a_I\). Since \(|B|=1\) on \(\T\), \eqref{eq:blaschke} gives
+\begin{equation*}\tag{\theequation a}\label{eq:relative}
+ \|U_N(x)-U(x)\|\le\frac{|B(x)|}{1-\sigma}
+      \le \frac{1}{2M}\min_i |v_i^s(x)U(x)|\qquad (|x|\le\sigma)
+\end{equation*}
+since \(e^{-2L}/(1-\sigma)\le\delta/2\).
+In particular every row product of \(U_N\) is zero-free there.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:effective}]
+\textbf{Step 1. The size of the common denominator.}
+On \(\E\) we have \(|Q|\le2^N\). We also need the lower bound
+\begin{equation}\label{eq:Qbound}
+                         \log |Q(x)|\ge -C L/\delta .
+\end{equation}
+Indeed for \(x\ne0\) put \(\xi=x/|x|\). Then
+\(\delta\le8|1-\bar a_I x|\) and
+\(|\xi_I-\xi|\le2|1-\bar a_I x|\).
+For \(\delta\le t\le1\), the total multiplicity of centers in
+\(|\xi_I-\xi|\le t\) is at most \(C\delta^{-1}(1+tL)\).
+The corresponding arcs lie in an interval of length at most \(5t\).
+For \(t\le1/8\), \eqref{eq:arc} applies on that interval and rounding
+adds at most \(10t/\delta\). For \(t>1/8\) the bound on \(N\)
+suffices. To estimate the logarithmic loss, we count a center at
+each dyadic scale \(t\ge\delta\) for which \(|\xi_I-\xi|\le t\).
+Summing from \(t=1\) down to \(\delta\) and adding \(N\log 10\) bounds
+\(\sum_I m_I\max(0,-\log|1-\bar a_I x|)\) by \(C L/\delta\).
+At zero \(Q(0)=1\).
+
+\noindent\textbf{Step 2. Rounding the column.}
+Set \(B_0=L/\delta\). The polynomial column
+\(P_0(z)=(Q U_N)(\sigma z)\) is bounded on \(\E\) by
+\(\exp(C B_0)\). Its products with the rows \(v_i((1-\delta)z)\)
+have modulus at least \(\exp(-C B_0)\) there, by
+\eqref{eq:positive}, \eqref{eq:relative} and \eqref{eq:Qbound}.
+Since \(s\sigma=1-\delta\), these rows are exactly those of
+\(V_{R(1-\delta)}\) in the original notation. Cauchy's estimate
+bounds each coefficient of \(P_0\) by \(\exp(C B_0)\) in modulus.
+We round to the nearest multiples of \(h=2^{-\lceil C_3 B_0\rceil}\).
+If the resulting \(Y\) vanishes at \(e\), we adjust its constant
+term by one mesh unit. The rounded column \(\widehat P_0\) satisfies
+\begin{equation*}\tag{\theequation a}\label{eq:round}
+       \|\widehat P_0-P_0\|_{\E}\le 2(N+1)h .
+\end{equation*}
+For sufficiently large fixed \(C_3\) every product stays nonzero.
+Division by \(h\) gives integer coefficients of bit length \(O(B_0)\)
+without increasing the degree. This proves \eqref{eq:bound}.
+
+\noindent\textbf{Step 3. Computing the constant.}
+For each nonzero polynomial we bound its modulus from below on the
+selected circles using its leading coefficient and the distances
+to its roots. Geometric series and their first derivatives bound the
+dyadic sums. Given \(N\le C_4 B_0\), it suffices to choose \(C_3\)
+so that
+\[
+ 8M(C_4 B_0+1)\exp(C B_0)2^{-C_3 B_0}<1
+                              \qquad(B_0\ge1).
+\]
+For example one may use \(C_4 B_0+1\le(C_4+1)\exp(B_0)\).
+Thus only strict upper bounds on finitely many constants are needed.
+They can be taken by outward rational approximation, starting with
+Proposition~\ref{prop:reduction}. This requires no access to the
+open-disk solution.
+\end{proof}
+
+Return to the original rows and suppose that they and the radii
+\(0<r<R\) are algebraic. We first search at \(s=\max(r,R/2)\),
+so that \(0<\delta=1-s/R\le1/2\). We take an integer strictly above
+\eqref{eq:bound} as a limit on degree and coefficient bit length.
+For each integer column within these limits, we test \(Y(e)\ne0\)
+and check that each \(v_i(sz)u(z)\) is nonzero on \(\E\) by root
+isolation, rejecting identically zero products.
+Failure excludes \(W_V(R)\), giving \(R_*\le R\).
+On success a column \(u\) for \(V_s\) gives \(R_*\ge r\).
+If \(r<s\), put \(u_r(z)=(Y_r(z),X_r(z))^t=u(rz/s)\). Then
+\[
+       m_r=\min_{i,\,|z|\le1}|v_i(rz)u_r(z)|>0.
+\]
+A change of the constant coefficient of \(Y_r\) by \(t\) with
+\(|t|\max_{i,\,|z|\le1}|d_i(rz)|<m_r\) preserves nonvanishing
+and can ensure \(Y_r(e)+t\ne0\). A rational approximation and
+clearing denominators as in Section~\ref{sec:strict} give an integer
+column for \(V_r\).
+Now let \(r,R\) be the trisection points of an interval with positive
+left endpoint. On success we retain the portion from \(r\) to the
+right endpoint, and on failure the portion from the left endpoint
+to \(R\). Either interval contains the radius clipped to the original
+window and has two thirds of the previous length. The argument
+includes equality at either trial point.

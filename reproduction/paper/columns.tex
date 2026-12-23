@@ -1,0 +1,386 @@
+\section{Coprime factors and compactness}\label{sec:columns}
+In coprime coordinates one scalar denominator per plant determines
+internal stability. We first explain how the winding condition in the
+\(\nu\)-gap gives control of the factors throughout the disk. We then
+normalize one closed-loop denominator and use interior collisions to
+obtain compactness in the resulting coordinate.
+
+\subsection{The disk model}\label{sec:model}
+We use minimal scalar realizations in negative feedback, with the
+same proper real rational controller in each of the separate loops.
+In continuous time we use \(z=(s-1)/(s+1)\), and in discrete time
+\(z=1/w\), where \(w\) is the forward shift variable. A transfer
+function is stable and proper precisely when it has no poles on \(\E\).
+Internal stability requires well-posedness at \(e\) and stability
+of the four transfer functions
+\[
+  \frac{1}{1+P_iK},\quad \frac{P_i}{1+P_iK},\quad
+  \frac{K}{1+P_iK},\quad \frac{P_iK}{1+P_iK}.
+\]
+For coprime \(X,Y\), these fractions have numerators
+\(d_iY,n_iY,d_iX,n_iX\) and common denominator \(v_i u\).
+At each point at least one numerator is nonzero, so a zero of \(v_i u\)
+in \(\E\) is a pole of at least one transfer function. At \(e\),
+well-posedness is equivalent to \(v_i(e)u(e)\ne0\) because
+\(d_i(e)Y(e)\ne0\). Thus we obtain \eqref{eq:avoid}.
+
+For an arbitrary column satisfying \eqref{eq:avoid}, any common
+factor of \(Y,X\) is zero-free on \(\E\) and can be canceled.
+Both changes of variable preserve the degree of the reduced rational
+map, which for a proper scalar controller is its McMillan degree.
+
+The integer size estimates also apply in the original variables. For
+a pair of degree at most \(n\), the substitution \(z=1/w\) followed by
+multiplication by \(w^n\) reverses the padded coefficient lists.
+In continuous time each \(z^j\) becomes \((s-1)^j(s+1)^{n-j}\)
+after clearing \((s+1)^n\). Thus the maximum coefficient modulus
+grows by at most a factor \((n+1)2^n\), at a cost of \(O(n+1)\)
+additional bits. These estimates concern a representation of the
+controller, without requiring the integer pair to be reduced.
+
+\subsection{The two distances to bounded-degree stabilization}\label{sec:gap}
+The value of \(\delta_\nu\) in \eqref{eq:gap} is independent of the chosen coprime
+rows. Two representatives differ by a scalar holomorphic and zero-free
+near \(\E\), so neither the quotient of moduli nor the winding test
+changes. To recover the normalized factors of \cite[(7)--(10)]{BA},
+clear denominators and divide the polynomial row by a polynomial \(g\)
+zero-free on \(\E\) with \(|g|^2=|d|^2+|n|^2\) on \(\T\).
+Such a \(g\) exists by factoring the positive Laurent polynomial on
+the right into reciprocal pairs and taking the exterior roots, with
+a positive normalization.
+
+Fix the polynomial row \(v=(d,n)\) and choose a polynomial column
+\(c\) with \(v c=1\).
+If \(\|\widetilde v-v\|_{\E}\) is small, then
+\(\widetilde v v^*/\|v\|^2\) is uniformly close to one on \(\T\).
+Thus \(\delta_\nu(v,\widetilde v)\lesssim_v
+\|\widetilde v-v\|_{\E}\).
+Conversely, suppose \(\delta_\nu(v,\widetilde v)=\eps\) is small.
+The projection of \(\widetilde v\) onto \(v\) has coefficient
+\(\lambda=\widetilde v v^*/\|v\|^2\) on \(\T\). To rescale the row
+throughout the disk, we use the holomorphic function \(A=\widetilde v c\)
+near \(\E\). The orthogonal component has norm
+\(|\det\mat{v\\\widetilde v}|/\|v\|\), so on \(\T\)
+\[
+ \|\widetilde v-\lambda v\|\le\eps\|\widetilde v\|,\qquad
+ |\lambda|\|v\|\ge(1-\eps^2)^{1/2}\|\widetilde v\|.
+\]
+Since \(vc=1\),
+\(|A/\lambda-1|=|(\widetilde v-\lambda v)c/\lambda|\lesssim_v\eps\).
+Thus \(A\) and \(\lambda\) have the same winding number, zero by the
+gap condition. By the argument principle \(A\) has no zeros on \(\E\).
+The row \(\widehat v=\widetilde v/A\) represents the same plant, with
+\[
+ \|\widehat v-v\|_{\E}=\|\widehat v-v\|_{\T}\lesssim_v\eps
+\]
+by the maximum principle and the two projection estimates.
+Rescaling each row in this way multiplies its product by a zero-free
+factor. The same controller therefore works without any change of
+degree. As soon as either distance in \eqref{eq:main} tends to zero,
+the two are comparable, so it suffices to estimate \(\Delta_n(V)\).
+
+\subsection{Holomorphic solutions and a scalar coordinate}\label{sec:strict}
+Call a column \emph{strict at radius \(R\)} if it is real and
+holomorphic near \(\overline{D_R}\) and every \(v_i u\) is zero-free
+there. Each \(|v_i u|\) then has a positive minimum on the closed
+disk. Thus a sufficiently long Taylor section of the column is still
+strict. At radius one we may also perturb the first component by a
+small real constant to ensure \(Y(e)\ne0\), then approximate the
+coefficients by rationals while preserving both conditions.
+
+Consequently \(\nu(V)<\infty\) is equivalent to the existence of a
+strict column at radius one. Such a column works on a slightly larger
+disk. Conversely, if \(R_*>1\), a solution on any feasible disk of
+radius greater than one is strict at radius one. The same approximation
+argument applies to the row conditions after dilation.
+
+To parametrize solutions, choose polynomial columns \(c_i\) with
+\(v_i c_i=1\) and write \(b_i=(-n_i,d_i)^t\). Dividing by \(v_1u\)
+and retaining the name \(u\) for the normalized column, we obtain
+\begin{equation}\label{eq:coordinate}
+ u=c_1+b_1 f,\qquad
+ v_j u=v_j c_1+D_{1j} f,\qquad f=\det(c_1,u).
+\end{equation}
+Indeed \(\det(c_1,b_1)=1\).
+In the \(f\)-coordinate the excluded directions are \(\infty\)
+and, wherever \(D_{1j}\ne0\),
+\begin{equation}\label{eq:targets}
+                     s_j=-v_j c_1/D_{1j}\qquad (2\le j\le p).
+\end{equation}
+We continue to use the row products at collisions.
+
+\subsection{Bounds from an interior collision}
+We say that a row has a \emph{partner} in a disk if it collides there
+with some other row. For an open-disk solution let \(\sigma_i\) be the sign of
+\(U_i(0)\). These signs persist on the real diameter. We keep them
+fixed in Section~\ref{sec:effective} to obtain bounds uniform in the
+radius. For an index \(j\) without a partner in \(D_q\) we distinguish the possibility
+\begin{equation}\label{eq:edge}
+ \text{there is }\lambda\in\{1,-1\}\text{ with }
+ \sigma_i v_i(0)\lambda b_j(0)>0\quad(i\ne j).
+\end{equation}
+Geometrically, \eqref{eq:edge} means that a boundary ray of the
+cone of prescribed signs at zero lies in \(\ker v_j(0)\).
+
+We use a disk estimate throughout. If \(F\) is holomorphic on the
+disk of center \(z\) and radius \(d\) and omits \(0,1\), then
+\begin{equation}\label{eq:landau}
+ |F'(z)|\le (2/d)|F(z)|\big(5+|\log |F(z)||\big).
+\end{equation}
+This is the disk specialization of \cite[Proposition~2 and (4)]{Chirka},
+with the hyperbolic density \(2/(1-|z|^2)\) on \(\D\).
+
+\begin{lemma}\label{lem:anchor}
+Suppose a pair of rows collides in \(D_q\) and every unpaired row
+there fails \eqref{eq:edge}. Number the colliding pair
+\(1,2\), changing all signs if necessary so that \(\sigma_1=1\).
+For solutions on \(D_q\) with these signs and \(v_1u=1\), both
+\(\|u\|\) and all \(|U_i|^{-1}\) are bounded on each specified
+compact subdisk, effectively for algebraic data and radii.
+
+If every row has a partner in \(D_q\), the bounds on a fixed compact
+subdisk hold uniformly for sufficiently small uniform holomorphic
+perturbations of the rows on \(D_q\), without fixing signs.
+\end{lemma}
+
+\begin{proof}
+\textbf{Step 1. An upper bound for the column.}
+Choose \(0<r<\rho<q\) so that \(D_r\) contains the specified compact
+subdisk and at least one collision of each pair that meets in \(D_q\).
+We can take \(|z|=\rho\) free of collisions. At a point
+\(a_{12}\in D_r\) where \(v_2=\gamma v_1\), the normalization gives
+\(U_2(a_{12})=\gamma\ne0\). Near the circle \(|z|=\rho\),
+\[
+ F=\frac{D_{13}U_2}{D_{23}},\qquad
+ 1-F=-\frac{D_{12}U_3}{D_{23}}
+\]
+are both holomorphic and nonzero. The value \(\log|\gamma|\) of the
+harmonic function \(\log|U_2|\) lies between its minimum and maximum
+on the circle. At some point of the circle we therefore have
+\(\log|U_2|=\log|\gamma|\), and hence a bound for \(|\log|F||\)
+depending only on the data. Starting at that point, we integrate
+the estimate from \eqref{eq:landau}, with a common disk radius \(d>0\),
+\[
+  |(\log|F(\rho e^{it})|)'|\le
+  (2\rho/d)\big(5+|\log|F(\rho e^{it})||\big)
+\]
+over angular intervals of length at most \(\pi\). This bounds
+\(|\log|F||\), and hence \(|U_2|\), on the whole circle. There
+\(D_{12}\ne0\), so we can solve the first two row equations for \(u\).
+The maximum principle now bounds \(u\) and every \(U_i\) on
+\(\overline{D_\rho}\).
+
+\noindent\textbf{Step 2. Lower bounds for the products.}
+Let \(M>1\) exceed these bounds. The positive harmonic
+functions \(H_i=\log(M/|U_i|)\) have Harnack ratio at most
+\(((\rho+r)/(\rho-r))^2\) on \(D_r\).
+For any pair \(i,j\) meeting in \(D_r\), choose an ordinary point
+of \(D_r\) where \(D_{ij}\ne0\). Since \(v_1u=1\),
+\(\max(|U_i|,|U_j|)\) there has a positive lower bound from the
+inverse two-row matrix. One of \(H_i,H_j\) is bounded there.
+At a collision \(a\in D_r\) with \(v_j(a)=\gamma v_i(a)\),
+\[
+               H_i(a)-H_j(a)=\log|\gamma|.
+\]
+Harnack's inequality bounds one of \(H_i,H_j\) at \(a\).
+The identity bounds the other there. A second application of
+Harnack's inequality bounds both on \(D_r\).
+
+For an unpaired row \(i\), we instead seek a lower bound for
+\(|U_i(0)|\). We minimize \(\sigma_i v_i(0)x\) on
+\[
+ \{x\in\R^2:v_1(0)x=1,\ \sigma_j v_j(0)x\ge0\ \text{for all }j\}.
+\]
+If this polyhedron is empty there is no solution. Otherwise the
+objective is nonnegative and attains its minimum. A minimizer of
+value zero would be a nonzero multiple of \(b_i(0)\). Since \(i\)
+has no partner at zero, all other inequalities would be strict,
+giving \eqref{eq:edge}. Thus the minimum is positive. It bounds
+\(|U_i(0)|\) from below, and we can again apply Harnack's inequality
+to \(H_i\).
+
+\noindent\textbf{Step 3. Effective bounds and uniformity.}
+For algebraic data we can choose the circles, distances and bounds
+by root isolation, real algebraic comparisons and outward estimates
+for elementary functions.
+
+Suppose now that every row has a partner. The preceding estimates
+then use no prescribed signs. Around the distinct chosen collision
+points take disjoint small disks in \(D_r\) with boundaries free of
+collisions. For each pair assigned to a disk, Rouch\'e's theorem
+applied to its determinant gives a collision in that disk after a
+small perturbation. Different pairs may now meet at different points.
+A component nonzero at the original collision gives uniform upper and
+positive lower bounds on the modulus of each proportionality factor.
+We can keep the ordinary points and the collision-free neighborhood
+of the circle fixed throughout. This gives the asserted uniformity.
+\end{proof}
+
+Every row of a critical family satisfying \eqref{eq:separation} has
+a partner in \(\D\). Otherwise some \(j\) has none in \(\D\), and
+by \eqref{eq:separation} none on \(\T\). Then \(v_i b_j\) is
+zero-free on \(\E\) for \(i\ne j\), so \(b_j+\eps c_j\) would be
+strict for small \(\eps>0\), with \(j\)-th product \(\eps\).
+
+\begin{corollary}\label{cor:normal}
+Suppose every row of \(V\) has a partner in \(\D\).
+Let \(V^{(j)}\) be real holomorphic rows near \(\E\) converging
+uniformly there to \(V\). If \(u_j\) is a solution on \(\D\) for
+\(V^{(j)}\) with \(v_1^{(j)}u_j=1\), then a subsequence of \(u_j\)
+converges locally uniformly to a solution \(u\) for \(V\) with
+\(v_1u=1\).
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:anchor} gives local bounds on the columns and all
+reciprocal products. The former give a locally uniformly convergent
+subsequence, the latter a limit with no vanishing product. The limit
+inherits the normalization and conjugation symmetry.
+\end{proof}
+
+\subsection{The boundary of the stabilizable set}
+We prove the equivalences in Theorem~\ref{thm:sharp} without any
+assumption on collisions on \(\T\). A fixed stabilizing column
+continues to work for all sufficiently small uniform changes of the
+rows, by the positive minima in \eqref{eq:avoid}. By Section~\ref{sec:gap}, \(\mathcal S\) is open in the
+\(\nu\)-gap metric as well.
+
+Suppose \(R_*\ge1\). For every \(0<r<1\) there is a feasible
+radius larger than \(r\), so \(V_r\) admits a strict column.
+For \(r\) sufficiently close to one its plants are also proper.
+Since \(V_r\to V\) uniformly on \(\E\), we have
+\(V\in\overline{\mathcal S}\).
+
+Conversely, suppose \(V\in\overline{\mathcal S}\). To prove
+\(W_V(1)\), first suppose every row has a partner in \(\D\).
+The comparison of factors gives stabilizable families whose rows
+converge uniformly to \(V\) on \(\E\). Dividing their stabilizing
+columns by the first product, we obtain a solution in the limit
+by Corollary~\ref{cor:normal}.
+
+If some \(j\) is unpaired in \(\D\), we can construct a solution
+directly. Set
+\[
+          h=\eps\prod_{i\ne j}v_i b_j,\qquad u=b_j+h c_j .
+\]
+Then \(v_j u=h\) has no zero in \(\D\). For \(i\ne j\),
+\[
+       v_i u=(v_i b_j)
+           \left(1+\eps(v_i c_j)\prod_{k\ne i,j} v_k b_j\right)
+\]
+has no zero in \(\D\) for small \(\eps>0\), since the factor in
+parentheses is uniformly close to one on \(\E\). Thus \(W_V(1)\)
+holds in both cases. It implies \(R_*\ge1\), and \(V\in\mathcal S\)
+is equivalent to \(R_*>1\). This proves the boundary characterization.
+
+A collision on \(\T\) can invalidate the lower bound in
+\eqref{eq:main}. In continuous time take
+\[
+       v_1=(1,0),\qquad v_2=(z,z^2-1),\qquad v_3=2v_1+v_2 .
+\]
+A stabilizing controller would be stable by the first row.
+The real function \(z+(z^2-1)K(z)\) would then take opposite signs
+at \(-1\) and \(1\), contradicting avoidance for the second row.
+Yet for every \(0<r<1\), the constant \(K=-2/(1-r^2)\) stabilizes
+\(V_r\), since
+\[
+      \Rea\left(rz+2\frac{1-r^2z^2}{1-r^2}\right)\ge 2-r
+                                           \qquad (z\in\E).
+\]
+With \(Y=1\) the third product is the second plus \(2\).
+Letting \(r\uparrow1\) gives \(V\in\partial\mathcal S\) and
+\(\Delta_0^{\rm gap}(V)=\Delta_0(V)=0\).
+
+\subsection{Two applications of the degree estimate}
+Consider the pair in the proof of \cite[Theorem~9]{BG}.
+Toker \cite[Theorem~2]{Toker} proved divergence of the minimum
+degree as the parameter decreases to the threshold. We determine
+the rate by relating the parameter to radial contraction.
+
+\begin{corollary}\label{cor:toker}
+For \(0<\beta<1\) use continuous-time disk coordinates and put
+\[
+ V^\beta=\big((1,0),(z-\beta,z^2),(z+\beta,z^2)\big),
+ \qquad m(\beta)=\nu(V^\beta).
+\]
+Thus \(m(\beta)\) is the least degree of a proper stable real rational
+controller stabilizing both \(z^2/(z-\beta)\) and \(z^2/(z+\beta)\),
+with value \(\infty\) if none exists.
+With \(\beta_*=4\pi^2/\Gamma(1/4)^4\), we have
+\[
+             m(\beta)\asymp(\beta-\beta_*)^{-1}
+                       \qquad(\beta\downarrow\beta_*).
+\]
+\end{corollary}
+
+\begin{proof}
+\textbf{Step 1. The critical parameter.}
+We first study the holomorphic condition \(W_{V^\beta}(R)\).
+The zero plant requires \(Y\ne0\) on \(D_R\), so we can normalize
+the column to \((1,k)^t\) with \(k\) real holomorphic there.
+The other products are \(g\pm\beta\), where \(g=z+z^2 k\).
+Thus \(W_{V^\beta}(R)\) is equivalent to the existence of a
+conjugation-symmetric holomorphic map
+\[
+ F=\frac{g+\beta}{g-\beta}:D_R\longrightarrow\C\setminus\{0,1\},
+ \qquad F(0)=-1,\quad F'(0)=-2/\beta .
+\]
+In one direction \(g(0)=0\) and \(g'(0)=1\) give the prescribed
+value and derivative of \(F\). Conversely,
+\(g=\beta(F+1)/(F-1)\) omits \(\pm\beta\) and has \(g(0)=0\),
+\(g'(0)=1\), so \(k=(g-z)/z^2\) extends holomorphically across zero.
+
+The density at \(-1\) for the metric of curvature \(-1\) on this
+twice-punctured plane is \(\beta_*\)
+\cite[p.~5, preceding (4)]{Chirka}. Normalize the universal disk
+cover to take zero to \(-1\) with negative real derivative.
+By invariance of the hyperbolic metric this derivative is
+\(-2/\beta_*\). Uniqueness of the normalized cover gives conjugation
+symmetry, so \(W_{V^{\beta_*}}(1)\) holds. Conversely, Schwarz--Pick
+on \(D_R\) gives \(\beta_*|F'(0)|\le2/R\). At \(\beta=\beta_*\)
+this requires \(R\le1\). Hence \(R_*(V^{\beta_*})=1\), and
+Section~\ref{sec:strict} excludes a rational stabilizer.
+All collisions are at zero.
+
+\noindent\textbf{Step 2. The degree above the threshold.}
+Let \(\beta_*<\beta<1\) and \(r=\beta_*/\beta\).
+Dividing the last two rows of \((V^{\beta_*})_r\) by \(r\) gives
+\((z\pm\beta,r z^2)\). Thus \(K\mapsto rK\) is a degree-preserving
+bijection between the proper real rational stabilizers of
+\((V^{\beta_*})_r\) and those of \(V^\beta\).
+Both families include the zero plant.
+Consequently \eqref{eq:main} gives
+\(m(\beta)=\nu((V^{\beta_*})_r)\asymp(1-r)^{-1}\),
+and \(1-r=(\beta-\beta_*)/\beta\).
+\end{proof}
+
+For a larger family the supremum \(R_*\) may be unknown in closed
+form. In the next example all interior collisions occur at one point,
+yet for \(p\ge4\) a cross ratio varies with \(z\).
+
+\begin{example}\label{ex:family}
+For \(p\ge3\), take
+\[
+       v_j=(1+\beta_j(z)z,z),\qquad
+       \beta_j=j-1 \quad (1\le j\le p),
+\]
+with the single change \(\beta_p=p-1+z/100\) when \(p\ge4\).
+The first row gives \(Y+zX=1\) after normalization. Thus \(W_V(R)\)
+amounts to finding a real holomorphic \(F=zY\) on \(D_R\) with
+\[
+       F(0)=0,\quad F'(0)=1,\qquad 1+\beta_j F\ne0\quad(2\le j\le p).
+\]
+Conversely \(Y=F/z\) and \(X=(1-Y)/z\) are holomorphic.
+The choice \(F=z\) works for \(R=1/(2p)\).
+The conditions for \(j=2,3\) imply that \(G=2(F+1)\) omits \(0,1\), and
+\(G(0)=G'(0)=2\). By \eqref{eq:landau},
+\(R_*\le 2(5+\log 2)<12\).
+
+Here \(D_{ij}=z^2(\beta_i-\beta_j)\), so the only collision in
+\(\{|z|<12\}\) is at zero. Thus \(V_{R_*}\) has proper plants and satisfies \eqref{eq:separation}.
+By scaling, \(R_*(V_{R_*})=1\), so \(V_{R_*}\) is critical by
+Theorem~\ref{thm:sharp}. For \(p\ge4\) the cross ratio of
+the directions of rows \(1,2,3,p\) is a nonconstant fractional linear
+function of \(\beta_p\), since subtracting \(1/z\) from the ratios
+\(d_j/n_j\) gives the \(\beta_j\). In particular
+\(\nu(V_R)\asymp_p (R_*-R)^{-1}\) as \(R\uparrow R_*\).
+\end{example}
