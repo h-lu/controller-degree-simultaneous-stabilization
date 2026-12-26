@@ -1,0 +1,268 @@
+\section{Rational approximation on two curves}\label{sec:approximation}
+It remains to approximate the solution of Proposition~\ref{prop:deform}.
+We work in the variable \(x=z/\rho\), put \(F(x)=f_*(\rho x)\),
+and take as outer curve
+\[
+          \Gamma=\{(1+\Delta(t))e^{it}:t\in\R\},\qquad
+          \Delta(t)=\beta B(t)/\rho .
+\]
+We may reduce \(\beta\) by a fixed factor in
+Proposition~\ref{prop:deform}. On \(\T\) we need an error exponentially
+small in \(H(t)\), while on \(\Gamma\) the function \(F\) may grow
+exponentially in \(H(t)\). We will divide \(F\) on \(\Gamma\) by a
+large rational weight whose values on \(\T\) are small enough to
+give the desired accuracy.
+
+\subsection{Subdivision and estimates for distant arcs}
+To bound the contribution of distant arcs to the sum in
+\eqref{eq:fourth}, we first prove
+\begin{equation}\label{eq:tails}
+       \int_{\T}\frac{B(s)^2}{(B(s)+d(s,t))^2}\dd m(s)
+                           \lesssim B(t).
+\end{equation}
+Fix \(t\), write \(D=d(s,t)\), and split \(B(s)\) into two parts.
+The constant \(\eta\) and the summands with \(D_j(s)\ge D_j(t)/2\)
+together contribute at most \(4B(t)\) to \(B(s)\). By
+\((u+v)^2\le2u^2+2v^2\), the contribution of this part to the
+integral is at most twice the integral of
+\(\min(1,16B(t)^2/D^2)\), hence at most \(C B(t)\).
+For the remaining indices the triangle inequality gives
+\(D\ge D_j(t)/2\). Applying Cauchy--Schwarz to the summands in
+\eqref{eq:BM} and using \eqref{eq:widthsum}, we obtain
+\[
+       \left(\sum_{\rm remaining}\frac{\ell_j^3}{D_j(s)^2}\right)^2
+                       \lesssim
+                \sum_{\rm remaining}\frac{\ell_j^4}{D_j(s)^2}.
+\]
+We divide by \(D^2\) and integrate, using
+\(\int_{\T} D_j(s)^{-2}\dd m(s)\lesssim1/\ell_j\).
+This bounds the remaining contribution by
+\(C\sum_j\ell_j^3/D_j(t)^2\) and proves \eqref{eq:tails}.
+
+For a small fixed \(\kappa>0\), subdivide the upper semicircle into
+intervals \(I_\nu\) on which the integrals of \(dt/B(t)\) lie between
+\(\kappa\) and \(2\kappa\). Use the reflected intervals on the lower
+semicircle. For the midpoint \(\theta_\nu\) of \(I_\nu\), put
+\[
+ h_\nu=B(\theta_\nu),\quad m_\nu=\lceil H(\theta_\nu)\rceil,\quad
+ L_\nu(t)=\frac{h_\nu}{h_\nu+d(t,\theta_\nu)}.
+\]
+The lengths of the intervals are comparable to \(h_\nu\).
+Indeed the Lipschitz bound for \(B\) controls the oscillation of
+\(\log B\) on each interval by \(C\kappa\). Since \(B\lesssim D_j\)
+for each \(j\), the same holds for \(\log D_j\). Hence \(B,M_0,H\)
+are comparable to their respective midpoint values there.
+As \(H\ge1\), \eqref{eq:logcost} implies
+\begin{equation}\label{eq:weightcount}
+  \sum_\nu m_\nu\lesssim\eta^{-1},\qquad
+  \sup_t\sum_\nu m_\nu\log\frac{8}{h_\nu+d(t,\theta_\nu)}
+                                            \lesssim\eta^{-1}.
+\end{equation}
+Indeed the length estimate gives
+\(m_\nu\asymp\int_{I_\nu}M_0(s)\dd s\), and for \(s\in I_\nu\) we
+have \(\eta+d(t,s)\lesssim h_\nu+d(t,\theta_\nu)\).
+
+We also have the local bound
+\begin{equation}\label{eq:fourth}
+                      \sum_\nu m_\nu L_\nu(t)^4\lesssim H(t).
+\end{equation}
+By the same midpoint comparisons, the sum is at most a constant times
+\[
+      \int_{\T} M_0(s)
+                    \frac{B(s)^4}{(B(s)+d(s,t))^4}\dd m(s).
+\]
+By \(D_j(t)\le D_j(s)+d(s,t)\) and \(B(s)\lesssim D_j(s)\),
+\[
+         M_0(s)\lesssim M_0(t)(1+d(s,t)/B(s))^2 .
+\]
+This leaves two powers of \(B(s)/(B(s)+d(s,t))\) in the integrand.
+By \eqref{eq:tails} the integral is \(O(M_0(t)B(t))\), proving
+\eqref{eq:fourth}.
+
+\subsection{The rational weight}
+A Blaschke factor increases the modulus on the outer curve while
+leaving it unchanged on the inner circle. To reduce the modulus
+on the inner circle we pair it with a second factor whose logarithmic
+loss decays as the fourth power in \eqref{eq:fourth}.
+
+\begin{lemma}\label{lem:weight}
+For each fixed \(A>0\) there are real polynomials \(P_*,Q_*\) with
+\(\max(\deg P_*,\deg Q_*)=O_A(\eta^{-1})\) and \(Q_*\) zero-free
+on and inside \(\Gamma\), such that \(D_*=P_*/Q_*\) satisfies
+\begin{align}
+ \log |D_*(e^{it})|&\le -A H(t),&
+ \log |D_*((1+\Delta(t))e^{it})|&\ge A H(t),
+                                               \label{eq:two}\\
+ \big|\log |Q_*(e^{it})|\big|&\le C_A/\eta .  \label{eq:denom}
+\end{align}
+Here \(\beta\) is fixed sufficiently small, independently of \(A\).
+\end{lemma}
+
+\begin{proof}
+\textbf{Step 1. Two factors for one interval.}
+Fix \(I_\nu\), write \(h=h_\nu\), and set \(b=1-h\),
+\(y=e^{-\ii\theta_\nu}x\). We use the factors
+\[
+       J_\nu(x)=\frac{y-b}{1-by},\qquad
+       R_\nu(x)=\frac{b}{\sqrt{b_+ b_-}}\,
+                     \frac{(1-b_+ y)(1-b_- y)}{(1-by)^2},
+\]
+where \(0<b_\pm<1\) are the unique solutions of
+\[
+                    \frac{(1-b_\pm)^2}{b_\pm}
+                            =(1\pm1/2)\frac{h^2}{b}.
+\]
+Then \(1-b_\pm\asymp h\). Write \(d=d(t,\theta_\nu)\).
+On the radial segment from \(e^{it}\) to \((1+\Delta(t))e^{it}\),
+the three linear factors \(1-by,1-b_\pm y\) have moduli
+comparable to \(h+d\), since \(\Delta(t)\lesssim\beta(h+d)\)
+by the Lipschitz bound for \(B\). We choose \(\beta\) small enough
+for this comparison. In particular the poles are outside \(\Gamma\).
+
+On \(\T\), \(|J_\nu|=1\), while on \(\Gamma\)
+\[
+        \log |J_\nu|\asymp
+           E_\nu(t):=\frac{\Delta(t)h}{(h+d)^2}.
+\]
+Indeed \(|J_\nu|^2-1=(|y|^2-1)(1-b^2)/|1-by|^2\) and \(E_\nu\)
+is bounded. On the inner circle
+\[
+       |R_\nu|^2=1-\frac{h^4}{4|1-by|^4},\qquad
+               -\log|R_\nu|\asymp L_\nu(t)^4 .
+\]
+The identity follows by using
+\((b/b_\pm)|1-b_\pm y|^2=|1-by|^2\pm h^2/2\) for \(|y|=1\).
+Along the radial segment we have
+\[
+ \left|\frac{d}{dy}\log\frac{1-b_\pm y}{1-by}\right|
+   =\frac{|b-b_\pm|}{|1-b_\pm y|\,|1-by|}
+   \lesssim \frac{h}{(h+d)^2}.
+\]
+Integrating over the segment of length \(\Delta(t)\) gives on \(\Gamma\)
+\[
+           \log |R_\nu|\ge -C_1 L_\nu(t)^4-C_2 E_\nu(t).
+\]
+
+\noindent\textbf{Step 2. The product on the two curves.}
+For positive integers \(k,N\) to be chosen independently of \(\eta\),
+let
+\[
+                 D_*=\prod_\nu(R_\nu J_\nu^k)^{N m_\nu}.
+\]
+On \(\T\) every factor has modulus at most one. For an interval
+containing \(t\) we have \(L_\nu(t)\asymp1\) and \(m_\nu\asymp H(t)\),
+so \(\log |D_*(e^{it})|\le-c N H(t)\).
+On \(\Gamma\), a lower bound for \(N^{-1}\log|D_*|\) is
+\[
+   (c_1 k-C_2)\sum_\nu m_\nu E_\nu(t)
+                         -C_1\sum_\nu m_\nu L_\nu(t)^4 .
+\]
+On the interval containing \(t\) one has
+\(h_\nu\asymp B(t)\), \(m_\nu\asymp H(t)\), and \(E_\nu(t)\gtrsim\beta\).
+By \eqref{eq:fourth}, the lower bound on \(\Gamma\) is therefore
+at least
+\[
+ \big((c_1 k-C_2)c_\beta-C_3\big)H(t)
+                          \qquad(c_1 k>C_2).
+\]
+We first choose \(k\) so the coefficient is positive and then take
+\(N\) large enough for both inequalities in \eqref{eq:two}.
+
+\noindent\textbf{Step 3. Degree and denominator.}
+Let \(Q_*\) be the product of the denominators
+\((1-b e^{-\ii\theta_\nu}x)^{(2+k)N m_\nu}\), with \(b=1-h_\nu\)
+in the corresponding factor, and set \(P_*=Q_*D_*\).
+Conjugate intervals give real coefficients in both polynomials.
+Before any cancellation,
+\[
+ \max(\deg P_*,\deg Q_*)\le(2+k)N\sum_\nu m_\nu=O_A(\eta^{-1})
+\]
+by \eqref{eq:weightcount}. Since \(|1-by|\asymp h_\nu+d(t,\theta_\nu)\)
+on \(\T\), the second estimate in \eqref{eq:weightcount} gives
+\eqref{eq:denom} for this same \(Q_*\).
+\end{proof}
+
+\subsection{A controller of the required degree}
+A polynomial factor in the Cauchy integral keeps the error constant
+bounded even where the curves are only \(O(\eta)\) apart. Its value
+at one also allows cancellation of the Cauchy denominator.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:sharp}]
+\textbf{Step 1. The rational approximant.}
+For a constant \(A\) to be fixed below, take \(D_*=P_*/Q_*\) from
+Lemma~\ref{lem:weight}. With \(m=\lceil1/\eta\rceil\) and
+\(J_m^0(v)=m^{-2}(1+v+\cdots+v^{m-1})^2\), define
+\[
+ R(x)=\frac1{2\pi\ii}\int_\Gamma
+ \frac{F(\xi)}{\xi-x}
+ \left(1-\frac{D_*(x)}{D_*(\xi)}J_m^0(x/\xi)\right)\dd\xi .
+\]
+The Lipschitz curve \(\Gamma\) encloses \(\E\). Multiplying the
+parentheses by \(Q_*(x)\) gives a polynomial in \(x\) that vanishes
+at \(x=\xi\) because \(J_m^0(1)=1\). After cancellation of \(\xi-x\)
+and integration, \(Q_*R\) is a polynomial of degree at most
+\(\max(\deg P_*,\deg Q_*)+2m\). It has real coefficients by
+conjugation symmetry.
+
+\noindent\textbf{Step 2. Relative error in the row products.}
+For \(x=e^{it}\), \(\xi=(1+\Delta(s))e^{is}\), we have
+\[
+ |J_m^0(x/\xi)|\le\min(1,C\eta^2/|\xi-x|^2),\qquad
+           |\xi-x|\gtrsim\eta+d(s,t).
+\]
+The first inequality follows by geometric summation.
+Since \(|d\xi|\lesssim ds\), the integral of
+\(|J_m^0(x/\xi)|/|\xi-x|\) over \(\Gamma\) is bounded uniformly,
+by integration of \(C\eta^2/(\eta+d(s,t))^3\).
+With \(C_0\) the constant in \eqref{eq:cost}, choose \(A>C_0\).
+By Cauchy's formula, \eqref{eq:cost} and \eqref{eq:two},
+\[
+                    |R(e^{it})-F(e^{it})|\le C e^{-A H(t)} .
+\]
+The constant \(C\) is independent of \(A\) since
+\(|F(\xi)/D_*(\xi)|\le1\) on \(\Gamma\).
+Each original product on the inner circle has modulus at least
+\(e^{-C_0 H(t)}\). Since \(H\ge1\) and the polynomial factors are
+bounded, we can increase \(A\) once more to obtain on \(\T\)
+\[
+ |D_{1i}(\rho x)(R(x)-F(x))|
+      \le \tfrac12 |v_i(\rho x)(c_1(\rho x)+b_1(\rho x)F(x))|
+                      \qquad (i\ge2).
+\]
+Since the products on the right are zero-free on \(\E\), we can
+apply the maximum principle to the relative errors. The inequalities
+hold throughout \(\E\), and the first product is identically one
+before we clear the denominator. Thus
+\[
+             u_*(x)=Q_*(x)\big(c_1(\rho x)+b_1(\rho x) R(x)\big)
+\]
+is a polynomial column of degree \(O(1/\eta)\) for \(V_\rho\),
+and all row products are zero-free on \(\E\).
+
+\noindent\textbf{Step 3. Integer coefficients.}
+On each \(I_\nu\), \(H(t)\lesssim m_\nu\lesssim1/\eta\).
+By \eqref{eq:cost} and \eqref{eq:denom}, on \(\T\) the column norm
+is at most \(\exp(C/\eta)\) and every row product has modulus at least
+\(\exp(-C/\eta)\). The same bounds hold throughout \(\E\), by the
+maximum principle applied also to reciprocal products.
+Cauchy's estimate bounds every coefficient of \(u_*\) by
+\(\exp(C/\eta)\) in modulus. We now use the grid from
+Section~\ref{sec:interp}, \eqref{eq:round}, with \(B_0=1/\eta\)
+and \(N=O(1/\eta)\). For sufficiently large \(C_3\), the mesh
+\(2^{-\lceil C_3/\eta\rceil}\) preserves nonvanishing even if we
+adjust the constant term of \(Y\) by one mesh unit to ensure
+\(Y(e)\ne0\). Clearing the mesh denominator gives an integer column
+satisfying \eqref{eq:avoid} for \(V_\rho\), of the same degree or
+less, with \(O(1/\eta)\) bits per coefficient.
+The plants of \(V_\rho\) are proper for \(\rho\) near one by
+continuity.
+
+We have proved \(\nu(V_\rho)\le C/(1-\rho)\).
+For large \(n\), choosing \(1-\rho=C'/n\) with \(C'\) sufficiently
+large gives degree at most \(n\). Since
+\(\|V_\rho-V\|_{\E}\lesssim1-\rho\), we obtain
+\(\Delta_n(V)\lesssim1/n\). The two lower bounds from
+\eqref{eq:degreearea} in Section~\ref{sec:area} and the comparison
+in Section~\ref{sec:gap} now give \eqref{eq:main}.
+Section~\ref{sec:subfamilies} proves the assertion on proper subfamilies.
+\end{proof}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Boundary12.Challenge",
+  "solution_module": "Boundary12.Solution",
+  "theorem_names": [
+    "Boundary12.theorem_1_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Effective13.Challenge",
+  "solution_module": "Effective13.Solution",
+  "theorem_names": [
+    "Effective13.theorem_1_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

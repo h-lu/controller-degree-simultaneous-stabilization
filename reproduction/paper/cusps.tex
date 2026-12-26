@@ -1,0 +1,282 @@
+\section{The distribution of cusp excursions}\label{sec:cusps}
+In the normalization \(u=c_1+b_1 y\) of \eqref{eq:coordinate},
+the finite punctures give \(v_i u=D_{1i}(y-s_i)\) for \(i\ge2\).
+Thus we need to control both growth at infinity and approach to
+the finite punctures. In a single fiber, \eqref{eq:heightlog}
+bounds the logarithm of \(2+|y|+\sum_{i=2}^p|y-s_i|^{-1}\)
+in terms of cusp heights. To locate the excursions along \(\T\),
+we must also track the motion of the cusps relative to the lift.
+
+\subsection{Heights in a single fiber}
+Fix \(\zeta=e^{it}\) and the disk cover \(\pi_\zeta\).
+In this section \(s_i(\zeta)\) denotes the finite puncture
+in \eqref{eq:targets}, and \(\HH=\{v:\Ima v>0\}\).
+Around the omitted points choose disjoint punctured neighborhoods
+of the form \(0<|q|<1\), with \(q=(y-s_i)/c\) at a finite puncture
+and \(q=c'/y\) at infinity. We can choose the positive constants
+\(c,c'\) uniformly. The inclusion of each punctured neighborhood
+induces an injection on fundamental groups, so each component of its
+inverse image covers it universally. Index these components by
+\(\alpha\). For each one there is a conformal map \(A:\HH\to\D\)
+onto that component with
+\[
+        q(\pi_\zeta(A(v)))=\exp(2\pi\ii v),\qquad
+        A(v+1)=\gamma_\alpha A(v).
+\]
+The deck transformation \(\gamma_\alpha\) has no interior fixed point.
+Its hyperbolic translation length
+\(\inf_{x\in\D}d_{\rm hyp}(x,\gamma_\alpha x)\) is zero by
+Schwarz--Pick applied to \(A\) at \(\ii y,\ii y+1\) as \(y\to\infty\).
+Thus \(\gamma_\alpha\) is parabolic.
+
+Write \(\xi_\alpha\in\T\) for its fixed point. In the coordinate
+\(v=\ii(1+\bar\xi_\alpha x)/(1-\bar\xi_\alpha x)\) the map is
+\(v\mapsto v+b_\alpha\) with \(b_\alpha\in\R\setminus\{0\}\).
+Set \(h_\alpha=1/|b_\alpha|\) and
+\begin{equation}\label{eq:height}
+             Y_\alpha(x)=h_\alpha
+                        \frac{1-|x|^2}{|\xi_\alpha-x|^2}.
+\end{equation}
+Thus \(Y_\alpha\) is the imaginary part in a half-plane coordinate
+\(C_\alpha\) with translation of magnitude one.
+
+Distinct components have distinct fixed points. Indeed, a discrete
+group containing a translation has only translations in the stabilizer
+of infinity. A nontrivial dilation factor there would yield arbitrarily
+small translations by conjugation. The translation subgroup is cyclic.
+A simple positive peripheral loop is primitive, as one sees in the
+abelianization of the fundamental group of the punctured sphere.
+Thus its deck transformation generates the cyclic stabilizer of the
+fixed point. Different punctures give distinct classes up to sign
+since \(p\ge3\), so they cannot share a fixed point. Two components
+over the same puncture differ by a deck transformation. If their
+fixed points agree, that transformation belongs to the stabilizer
+just described and preserves the component.
+
+\begin{lemma}\label{lem:horoballs}
+Uniformly for these fibers, \(0<h_\alpha\le C\), and
+\begin{equation}\label{eq:horosep}
+       |\xi_\alpha-\xi_\beta|\ge2\sqrt{h_\alpha h_\beta}
+                                      \qquad(\alpha\ne\beta).
+\end{equation}
+For \(y=\pi_\zeta(x)\),
+\begin{equation}\label{eq:heightlog}
+ \log\left(2+|y|+\sum_{i=2}^p |y-s_i(\zeta)|^{-1}\right)
+                  \le C\left(1+\sup_\alpha Y_\alpha(x)\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\textbf{Step 1. Bounded weights and separation.}
+By Lemma~\ref{lem:cover} and compactness the covers are injective on
+a common disk about zero. Since \(\gamma_\alpha(0)\) projects to the
+same point as zero, it lies outside that disk. The formula
+\[
+  |\gamma_\alpha(0)|=(1+4h_\alpha^2)^{-1/2}
+\]
+therefore bounds \(h_\alpha\).
+
+For separation, use the coordinate \(C_\alpha\) and the translation
+\(T(v)=v+1\) in the deck group. A determinant-one matrix
+\(\mat{a&b\\c&d}\) in the group with \(c\ne0\) satisfies \(|c|\ge1\).
+Indeed, if \(0<|c|<1\), iteration of \(G\mapsto GTG^{-1}\) gives
+\[
+       c_{\rm new}=-c^2,\quad a_{\rm new}=1-ac,\quad
+       b_{\rm new}=a^2,\quad d_{\rm new}=1+ac .
+\]
+The lower left entries tend to zero without vanishing. The upper
+left entries remain bounded and tend to one, so the matrices converge
+to \(T\) without ever reaching it. This contradicts discreteness.
+For the parabolic fixing another point \(u\in\R\), let \(c\)
+denote its lower left entry. Its height in this coordinate is
+\(\Ima v/(|c||v-u|^2)\). This follows by conjugating the translation
+of magnitude one by a real fractional linear map sending \(u\) to
+infinity. The region where this height exceeds one has top at
+\(1/|c|\le1\), so it misses \(\{\Ima v>1\}\). Hence the open disks
+\(\{Y_\alpha>1\}\) in \(\D\) are pairwise disjoint.
+Each is tangent to \(\T\) at \(\xi_\alpha\) and has radius
+\(h_\alpha/(1+h_\alpha)\). Comparing the distances between their
+centers with the sums of their radii gives \eqref{eq:horosep}.
+
+\noindent\textbf{Step 2. Height and distance to a puncture.}
+In the component parametrized by \(A\), the expression
+\(\exp(2\pi\ii C_\alpha A(v))\) defines a bounded nonvanishing
+function of \(q=\exp(2\pi\ii v)\) on the punctured disk.
+Its winding number is \(1\) or \(-1\). After removal of the singularity
+at zero this number is the order of vanishing there, so it must be
+\(1\). Schwarz's lemma now gives \(Y_\alpha(A(v))\ge\Ima v\).
+Hence \(\log(1/|q|)\le 2\pi Y_\alpha(x)\) there. Outside the
+chosen neighborhoods the left side of \eqref{eq:heightlog} is
+uniformly bounded.
+\end{proof}
+
+\subsection{Passages through moving ideal points}
+In a chart based at \(e^{it}\) we transport the deck transformations
+along \(\T\) by conjugation with \(F_{e^{is}}\).
+By \eqref{eq:motion} the conjugates are deck transformations of the
+new cover corresponding to the same peripheral loops. To see why the
+identifications agree on short arcs, observe that a deck map is
+determined by its value at zero. This value continues uniquely by
+path lifting in the cover of total spaces. For uniform estimates we
+subdivide the circle into finitely many arcs, each lying with a fixed
+margin in one chart, and recenter as in Lemma~\ref{lem:cover}.
+
+Write \(\xi_\alpha(t),h_\alpha(t)\) for the resulting point and weight.
+The boundary curves \(\xi_\alpha\) have holomorphic continuations in
+the base variable and uniform derivative bounds in the local charts.
+For nearby angles,
+\begin{equation}\label{eq:weightchange}
+ \left|\log\frac{h_\alpha(s)}{h_\alpha(t)}\right|
+        \le C|s-t|\log\frac{K}{h_\alpha(t)}
+\end{equation}
+for a fixed large \(K\).
+Indeed \(|\xi_\alpha-\gamma_\alpha(0)|
+=2h_\alpha/\sqrt{1+4h_\alpha^2}\).
+Both endpoints move by the same \(F\), since \(F(0)=0\).
+Thus \eqref{eq:chords} controls the logarithmic change of this
+length. The uniform upper bound on \(h_\alpha\) gives the stated
+estimate for the weight.
+
+The lift \(w\) of Proposition~\ref{prop:reflection} moves across
+the boundary curves with a uniform orientation. In the chart based
+at \(\zeta\) let \(l(z)=F_z(w(\zeta))\). Then
+\begin{equation}\label{eq:slope}
+        \frac{\zeta(w'(\zeta)-l'(\zeta))}{w(\zeta)}
+                      \in[c,C]\quad\text{for some }c>0 .
+\end{equation}
+The difference \(w-l\) vanishes at \(\zeta\) but is nonzero on the
+inner side, so its zero has some finite order \(m\).
+With \(x=F_z^{-1}(w(z))\) and \(\xi=w(\zeta)\), we first obtain
+\(\log(K/|x-\xi|)=O(\log(1/|z-\zeta|))\) from \eqref{eq:chords}.
+The logarithm of the chord ratio therefore tends to zero, giving
+\[
+           w(z)-l(z)=(x-\xi)(1+o(1)).
+\]
+Since \(\Rea((x-\xi)/\xi)<0\) on the inner side, the leading term
+of \((w-l)/\xi\) maps the inward half-plane of tangent vectors to
+the closed left half-plane. A monomial of order \(m\) sweeps out an
+angle of \(m\pi\) on these vectors. Thus \(m=1\), and the inward
+normal must map to a negative real number. This proves the sign
+in \eqref{eq:slope}. The bounds are uniform by continuity
+in each recentered chart and compactness. In particular, for
+\(z=(1-d)\zeta\), \(d\downarrow0\),
+\begin{equation}\label{eq:depth}
+          1-|x|\asymp d,\qquad |x-w(\zeta)|\lesssim d .
+\end{equation}
+
+\noindent\textbf{A lift with negative winding.}
+In Corollary~\ref{cor:toker} at \(\beta=\beta_*\), take the real
+universal cover \(g:\D\to\C\setminus\{\pm\beta_*\}\) with
+\(g(0)=0\), \(g'(0)=1\). With \(c_1=(1,0)^t\) we have
+\(f(z)=(g(z)-z)/z^2\). On the inner annulus the sections
+\((g(tz)-z)/z^2\), \(0\le t\le1\), join \(\psi(z)=-1/z\) to \(f\).
+For \(E=0\) the normalized covers of Lemma~\ref{lem:cover} and
+the resulting lift are
+\[
+ G_z=\{x:|x|<|z|^{-2}\},\qquad
+ \pi_z(x)=\frac{g(z^2x)-z}{z^2},\qquad w(z)=1/z .
+\]
+Indeed, \(\pi_z(0)=\psi(z)\), \(\pi_z'(0)=1\), and the homotopy
+lifts to \(t/z\). Thus \(M=1/g'(z)\) has winding \(k=0\), whereas
+\(n_w=-1\). Since \(z^2l(z)\) is holomorphic of constant modulus one
+and equals \(\zeta\) at \(z=\zeta\), we have \(l(z)=\zeta/z^2\).
+The relative velocity in \eqref{eq:slope} is therefore
+\(\zeta(w'(\zeta)-l'(\zeta))/w(\zeta)=1\).
+
+We allow a small change of phase in order to use the same estimates
+after deforming the lift. For a real \(2\pi\)-periodic \(C^1\) function
+\(\phi\) of sufficiently small \(C^1\) norm write
+\[
+                         W_\phi(t)=e^{-\ii\phi(t)}w(e^{it}).
+\]
+A center is an angle \(t_j\) at which \(W_\phi(t_j)=\xi_\alpha(t_j)\)
+for some \(\alpha\). We count each such angle once modulo \(2\pi\),
+including at shared endpoints of arcs. Attach to it the weight
+\(a_j=h_\alpha(t_j)\) and write \(\zeta_j=e^{it_j}\).
+We use \(d(t,s)=|e^{it}-e^{is}|\) and write \(Y_{\alpha,t}\)
+for \eqref{eq:height} in the fiber at \(e^{it}\).
+
+\begin{lemma}\label{lem:centers}
+Distinct centers satisfy
+\begin{equation}\label{eq:packing}
+              d(t_j,t_k)\gtrsim\sqrt{a_j a_k}.
+\end{equation}
+In particular at most \(C/u\) centers have \(u\le a_j<2u\).
+For fixed positive comparison constants suppose
+\[
+         1-|x|\asymp b,\qquad |x-W_\phi(t)|\lesssim b
+\]
+with \(b>0\) sufficiently small. For any \(\alpha\) with
+\(Y_{\alpha,t}(x)>1\), there is a center \(t_j\) for which
+\begin{equation}\label{eq:projheight}
+   a_j\asymp h_\alpha(t),\qquad
+   Y_{\alpha,t}(x)\lesssim
+         \frac{a_j b}{(b+d(t,t_j))^2}.
+\end{equation}
+All constants are uniform for the allowed phases.
+\end{lemma}
+
+\begin{proof}
+\textbf{Step 1. Locating a crossing.}
+Choose a local argument \(\theta=\arg(W_\phi/\xi_\alpha)\) near zero.
+For \(|\theta|\) small we have \(0<c\le\theta'\le C\).
+Indeed, the parameter derivative of \(F\) is continuous in its
+boundary argument by Cauchy's formula, so \eqref{eq:slope} persists
+for nearby arguments and small \(\|\phi\|_{C^1}\).
+Starting from a small angular gap, we can therefore reach a zero of
+\(\theta\) on a fixed short arc at a distance comparable to the gap.
+This zero is unique on a sufficiently short arc, since the angular
+difference remains small throughout any such arc containing a zero.
+
+\noindent\textbf{Step 2. Separation of centers.}
+For two nearby centers put \(D=d(t_j,t_k)\). Continue the fixed
+point at \(t_k\) to \(t_j\). By local uniqueness it differs from
+the fixed point there, and by the derivative bounds the two points
+are at most \(C D\) apart. By Lemma~\ref{lem:horoballs} and
+\eqref{eq:weightchange},
+\[
+          D\gtrsim\sqrt{a_j a_k}\,(a_k/K)^{C D}.
+\]
+Writing \(u=\sqrt{a_j a_k}\), we have \(a_k\gtrsim u^2\) since
+\(a_j\) is bounded. Hence
+\(u^{1+C' D}\lesssim D\) and \(u\lesssim D\), since
+\(D^{-C'D/(1+C'D)}\) stays bounded as \(D\to0\).
+For distant centers boundedness of the weights suffices. Counting
+separated points on the circle proves the stated bound.
+
+\noindent\textbf{Step 3. Height near a center.}
+Put \(d_0=|\xi_\alpha(t)-W_\phi(t)|\). The depth of \(x\) gives
+\(|x-\xi_\alpha(t)|\gtrsim b\), so the triangle inequality yields
+\(|x-\xi_\alpha(t)|\asymp b+d_0\).
+Height greater than one implies \(h_\alpha(t)\gtrsim b\) and
+\(d_0\lesssim\sqrt{b h_\alpha(t)}\).
+The preceding angular estimate gives a center at distance
+\(O(d_0)\), and \eqref{eq:weightchange} gives comparable weights
+since \(\sqrt b\log(K'/b)\) is bounded. Substitution in
+\eqref{eq:height} proves \eqref{eq:projheight}.
+\end{proof}
+
+For the original solution we can now discard the angles at which a
+large height could interfere with a lower bound on spherical area.
+
+\begin{corollary}\label{cor:good}
+For each sufficiently small \(d>0\), outside a set of angles of
+normalized length at most \(1/4\), the point
+\(x=F_z^{-1}(w(z))\), \(z=(1-d)e^{it}\), satisfies
+\[
+ \sup_\alpha Y_{\alpha,t}(x)\le C .
+\]
+Here and below the motion at \(z\) is based at \(e^{it}\).
+In particular \(\pi_{e^{it}}(x)\) remains in a bounded set at a
+fixed positive distance from every finite puncture.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:depth} and Lemma~\ref{lem:centers} with \(\phi=0\),
+a height above \(B>1\) requires both
+\(a_j\gtrsim B d\) and \(d(t,t_j)\lesssim\sqrt{a_j d/B}\).
+There are at most \(C/u\) centers with \(u\le a_j<2u\), so their
+arcs have total length at most \(C\sqrt{d/(Bu)}\). Summing over
+dyadic \(u\gtrsim B d\) gives \(C'/B\). We fix \(B\) large enough
+that this is at most \(1/4\). The last assertion follows from
+\eqref{eq:heightlog}.
+\end{proof}

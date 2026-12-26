@@ -1,0 +1,13 @@
+{
+  "challenge_module": "DegreeTools.Challenge",
+  "solution_module": "DegreeTools.Solution",
+  "theorem_names": [
+    "Boundary12.theorem_1_2",
+    "Effective13.theorem_1_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

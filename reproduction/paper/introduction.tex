@@ -1,0 +1,293 @@
+\begin{abstract}
+How far must \(p\ge3\) distinct proper real rational scalar plants
+move to admit a common internally stabilizing controller of degree
+at most \(n\)? At boundary points where plant directions are pairwise
+distinct on the unit circle, we prove that this distance is comparable
+to \(1/n\) in the \(\nu\)-gap and the uniform norm on coprime factors.
+Radial contraction attains this rate even among perturbations of
+unrestricted degree.
+For coprime polynomial rows \(v_i\), call \(R\) feasible if a
+conjugation-symmetric holomorphic column avoids every \(\ker v_i(z)\)
+on \(|z|<R\). Even with collisions, a family lies on the boundary
+exactly when radius one is feasible and rational stabilization fails.
+Fix \(0<a<b\). For feasible \(R\in[a,b]\) and \(0<\delta\le1/2\),
+we obtain an integer polynomial
+column \(u=(Y,X)^t\) with \(Y(e)\ne0\) at the image of infinity
+and \(v_i(R(1-\delta)z)u(z)\ne0\) on \(|z|\le1\) for all \(i\).
+The degree and coefficient bit lengths are \(O(\delta^{-1}\log(2/\delta))\),
+with a computable constant for algebraic rows and endpoints.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Low-degree plants can require a common controller of arbitrarily high
+degree. For a one-parameter family of pairs, Toker
+\cite[Theorem~2]{Toker} proved that the least degree of a \emph{stable}
+controller stabilizing both plants tends to infinity at the threshold
+of stabilizability. Adding the zero plant imposes exactly this stability
+requirement on the controller.
+
+Fix a family at the threshold. How much must the plants change before
+a controller of degree at most \(n\) suffices? We measure changes by
+the \(\nu\)-gap between plants and the uniform norm on coprime factors.
+We require internal stability of each loop, allowing unstable poles
+in the plant and controller. The analytic formulation goes back to
+Blondel, Gevers, Mortini and Rupp's avoidance criterion
+\cite[Theorems~3.2 and~3.8]{BGMR}. Section~\ref{sec:model}
+describes the feedback convention.
+
+Write \(D_R=\{z\in\C:|z|<R\}\), \(\D=D_1\), and \(\T=\partial\D\).
+Let \(V\) be an ordered family of \(p\) distinct scalar plants given by
+real polynomial rows
+\[
+ v_i=(d_i,n_i),\qquad \gcd(d_i,n_i)=1,\qquad
+ P_i=n_i/d_i,\qquad d_i(e)\ne0 .
+\]
+Here \(e=1\) in continuous time and \(e=0\) in discrete time.
+The point \(e\) represents infinity in the original variable.
+Write \(K=X/Y\). We denote by \(\nu(V)\) the least degree of a common
+stabilizer, equivalently the least value of \(\max(\deg Y,\deg X)\) over
+real polynomial columns \(u=(Y,X)^t\) with
+\begin{equation}\label{eq:avoid}
+ Y(e)\ne0,\qquad U_i=v_i u\ne0\quad\text{on }\E,\quad 1\le i\le p .
+\end{equation}
+Each row product must be nonzero on the closed unit disk.
+We set \(\nu(V)=\infty\) when no such column exists. We assume
+\(p\ge3\) except when discussing subfamilies.
+
+\begin{definition}\label{def:critical}
+We write \(W_V(R)\) if a holomorphic column \(u\) on \(D_R\) satisfies
+\(u(\bar z)=\overline{u(z)}\) and \(v_i u\ne0\) throughout \(D_R\)
+for every \(i\). Put
+\[
+              R_*(V)=R_*=\sup\big(\{0\}\cup\{R>0:W_V(R)\}\big).
+\]
+A family is \emph{critical} if \(W_V(1)\) holds and \(\nu(V)=\infty\).
+A \emph{collision} at \(z\) means that
+\(D_{ij}(z)=0\) for some \(i\ne j\), where
+\(D_{ij}=\det\mat{d_i&n_i\\d_j&n_j}\).
+\end{definition}
+
+At a collision two forbidden lines \(\ker v_i(z)\) coincide.
+Collisions in \(\D\) are unrestricted.
+
+Write \(V_r(z)=V(rz)\). For an integer \(n\ge0\) define
+\begin{equation}\label{eq:distance}
+ \Delta_n(V)=\inf_{\nu(\widetilde V)\le n}
+       \max_{i\le p}\sup_{z\in\E}\|\widetilde v_i(z)-v_i(z)\| .
+\end{equation}
+The competing rows are real rational, holomorphic and nowhere zero
+as vectors on a neighborhood of \(\E\), with \(\widetilde d_i(e)\ne0\).
+Only the controller degree is bounded. We define \(\nu(\widetilde V)\)
+by \eqref{eq:avoid} for these rows and use the norm of the chosen
+representatives.
+
+For a distance intrinsic to the plants we use the scalar \(\nu\)-gap
+\cite{Vinnicombe}. By the coprime formula in \cite[(7)--(10),
+pp.~220--221]{BA}, in disk coordinates we have
+\begin{equation*}\tag{\theequation a}\label{eq:gap}
+ \delta_\nu(v,\widetilde v)=
+ \begin{cases}
+ \displaystyle\sup_{\T}
+ \frac{|\det(v,\widetilde v)|}{\|v\|\|\widetilde v\|},
+   &\text{if }\widetilde v v^*\ne0\text{ on }\T
+      \text{ and }\wind_{\T}(\widetilde v v^*)=0,\\
+ 1,&\text{otherwise}.
+ \end{cases}
+\end{equation*}
+The star denotes conjugate transpose. We write \(\Delta_n^{\rm gap}(V)\) for the infimum
+of \(\max_i\delta_\nu(v_i,\widetilde v_i)\) over the same competitors
+as in \eqref{eq:distance}.
+On ordered \(p\)-tuples of proper real rational plants we use the
+maximum of the \(p\) scalar \(\nu\)-gaps. Let \(\mathcal S\) denote
+the set of such tuples admitting a common rational stabilizer.
+We use \(\asymp_V\) for two-sided inequalities up to positive
+constants depending only on the fixed data. For \(a\in\Z\) we count
+\(\lceil\log_2(2+|a|)\rceil\) bits.
+
+\begin{theorem}\label{thm:sharp}
+The set \(\mathcal S\) is open. For distinct plants,
+\[
+     V\in\partial\mathcal S
+          \quad\Longleftrightarrow\quad R_*=1
+          \quad\Longleftrightarrow\quad V\text{ is critical}.
+\]
+Suppose \(V\in\partial\mathcal S\) and
+\begin{equation}\label{eq:separation}
+ D_{ij}(\zeta)\ne0 \qquad(\zeta\in\T,\ i\ne j).
+\end{equation}
+Then
+\begin{equation}\label{eq:main}
+ \begin{aligned}
+ \Delta_n^{\rm gap}(V)&\asymp_V\Delta_n(V)\asymp_V n^{-1}
+                                        &&(n\to\infty),\\
+ \nu(V_r)&\asymp_V (1-r)^{-1}          &&(r\uparrow1).
+ \end{aligned}
+\end{equation}
+For each \(r<1\) sufficiently close to one there exists an integer
+polynomial column \(u_r\) satisfying \eqref{eq:avoid} for \(V_r\).
+Both the degree of \(u_r\) and the bit length of each of its
+coefficients are \(O_V((1-r)^{-1})\).
+If \(V\in\partial\mathcal S\) satisfies \eqref{eq:separation}, every
+proper subfamily of \(V\) admits a simultaneous stabilizer.
+\end{theorem}
+
+Both distances eventually vanish in \(\mathcal S\) and stay bounded
+away from zero outside its closure. At a boundary point satisfying
+\eqref{eq:separation}, fix \(C_V\) sufficiently large. Then \(1-r=C_V/n\)
+suffices for all large \(n\). Even independent plant perturbations
+cannot achieve \(o(1/n)\).
+
+Two strictly proper plants collide at infinity. In continuous time this
+violates \eqref{eq:separation} at \(e=1\). In discrete time \(e=0\)
+lies in \(\D\). The next degree bound allows collisions on \(\T\)
+and applies to the rows even if \(d_i(re)=0\) at a trial radius.
+
+\begin{theorem}\label{thm:effective}
+Fix the rows \(V\) and \(0<a<b<\infty\).
+There is a constant \(C=C(V,a,b)\) with the following property.
+Let \(a\le R\le b\), \(0<\delta\le1/2\), and \(r=R(1-\delta)\).
+If \(W_V(R)\) holds, there is an integer polynomial column satisfying
+\eqref{eq:avoid} for \(V_r\). Its degree and the bit length of every
+coefficient are at most
+\begin{equation}\label{eq:bound}
+                   C\delta^{-1}\log(2/\delta).
+\end{equation}
+For real algebraic coefficients and endpoints, \(C\) can be computed.
+Collisions on any of the circles are allowed.
+\end{theorem}
+
+For real algebraic data and prescribed positive algebraic radii \(r<R\),
+a finite search either finds a column satisfying \eqref{eq:avoid} for
+\(V_r\) or rules out \(W_V(R)\). Both conclusions may hold. By varying
+the two radii we can approximate \(R_*\) to arbitrary accuracy within a
+bounded window. Rational stabilization is equivalent to \(R_*>1\).
+This approximation does not in general decide whether \(R_*=1\).
+
+\subsection{Relation to earlier work}
+Degree lower bounds of reciprocal order already occur in strong
+stabilization. Blondel and Rupp \cite[Section~4, Examples~2 and~3]{BR}
+use distortion estimates for rational functions without zeros or poles
+in a disk or half-plane.
+In Example~3 they consider \((s-1)^2/[(s+1)(s-1-\alpha)]\) with
+\(\alpha>0\). If a stable controller \(K\) of degree \(m\) stabilizes
+this plant, their interpolating unit
+\[
+ U(s)=\frac{s-1-\alpha}{s+1}+\left(\frac{s-1}{s+1}\right)^2K(s)
+\]
+has degree at least \(1/2+1/\alpha\). Clearing denominators gives
+\(\deg U\le m+2\), enough for a lower bound of order \(1/\alpha\).
+Here the plant factors acquire a common zero at \(s=1\) as
+\(\alpha\downarrow0\). In \eqref{eq:main} the limiting rows remain
+coprime. For a single plant, Faruqi and Chatterjee \cite{FC} adjust
+exponents in an interpolating product to obtain a rational controller.
+\"Ozbay and G\"unde\c{s} \cite{OG} give low-order designs under parity
+interlacing and restrictions on the right half-plane zeros.
+
+For bounded plant and controller orders the feasible set in
+coefficient space is semialgebraic \cite[Example~4]{BB}.
+For unrestricted controller order, Blondel and Gevers
+\cite[Definition~4 and Theorem~9]{BG} ruled out a fixed finite
+formula using only rational operations and comparisons on the inputs.
+Bertilsson and Blondel \cite[Theorem~3]{BB} proved that even the
+complement of the feasible set in a three-parameter family need
+not be a countable union of semialgebraic sets. These results concern
+real parameter spaces. An algorithm on finite algebraic encodings may
+adapt its tests to the input.
+
+For three plants in a chart without common poles, Eremenko
+\cite[Theorem~1]{Eremenko} uses a cross ratio to prescribe inverse
+images of \(0,1,\infty\) when there are no triple intersections.
+At a common intersection there is also a
+jet condition \cite[(5)]{Eremenko}.
+Bergweiler and Eremenko \cite[Sections~5--6]{BE} study covering maps
+with prescribed zeros and ones. For four or more plants the cross
+ratios of the forbidden directions may themselves vary with \(z\).
+This feature already occurs in Example~\ref{ex:family} below.
+For a whole affine segment of coprime factors, Cui and Lindquist
+\cite[Proposition~2]{CL} require the ratio of the endpoint products
+to avoid the nonpositive real axis and infinity. Here only the
+individual plants in the list must be stabilized.
+
+For the generalized Belgian chocolate problem, Ji, Wang and Yu
+\cite[Theorems~1.1, 2.1 and Section~6]{JWYb} determine the threshold
+for a second-order plant and study restrictions on controller degree.
+The proper controller must have strictly Hurwitz numerator and
+denominator, and the closed-loop polynomial must also be strictly
+Hurwitz. The disk problem asks for a conjugation-symmetric holomorphic
+function whose only zero is at \(0\) and whose only \(1\)-points are
+at \(\pm\ii t\), all three simple.
+
+The second Goldberg constant \(A_2\) is the least radius
+of a closed disk centered at zero containing all zeros and \(1\)-points of a
+holomorphic function on \(\D\) when their locations are free and their
+total multiplicities are finite, positive and unequal.
+Ji, Wang and Yu \cite[Theorem~1.1 and Corollary~2.3]{JWYg} determine
+\(A_2\) and show that it lies strictly below the Belgian chocolate disk
+threshold \(t_*\). As they explain in \cite[Section~8]{JWYg}, their
+variation leaves open Eremenko's question \cite[Problem~4]{Erel} about
+extrema over rational functions of prescribed degree.
+In \eqref{eq:distance} we bound the controller degree and minimize
+the perturbation of a fixed plant family.
+
+The semialgebraic argument in \cite[Theorem~2]{Toker} proves
+divergence but leaves the rate undetermined. Corollary~\ref{cor:toker}
+gives the rate for Toker's pair. For a critical family satisfying
+\eqref{eq:separation}, the lower and upper bounds in \eqref{eq:main}
+depend on different features of holomorphic solutions near \(\T\).
+
+\subsection{Idea of the proof}
+A collision inside the disk fixes the ratio of two row products
+there. When each row meets another in the disk, these constraints
+give compactness after normalization. If a row meets none of the
+others, we can construct an open-disk solution directly. Together
+these arguments identify the boundary of \(\mathcal S\).
+
+For \eqref{eq:bound}, we first scale the whole column by a single
+zero-free function to bound its norm on a circle. Each row product
+then has a positive harmonic function measuring its logarithmic loss.
+The sum of these functions on the circle determines how we distribute
+the zeros of a finite Blaschke product. With these interpolation nodes
+we can keep the error small relative to \emph{every} row product, even
+where one of them is exponentially small.
+
+For \eqref{eq:main} we lift an open-disk solution near \(\T\) to the
+universal covers of the spheres with the forbidden directions removed.
+We choose coordinates in which the covering domains are unit disks
+over \(\T\) and vary holomorphically off \(\T\). At criticality, equality
+in a Hankel norm estimate gives analytic continuation of the lift with
+unimodular boundary values. A winding inequality then controls the
+change in the lift caused by a small perturbation of all rows.
+
+For a perturbation of size \(\eps\) we find a subset of an annulus
+near \(\T\) on which the spherical derivative of the controller is
+at least \(c/\eps\). The set has area at least \(c\eps\).
+Integrating the squared derivative gives a lower bound on the degree
+of the controller alone.
+
+For the upper bound we need more room for rational approximation where
+the solution goes deepest into a cusp of a punctured sphere. We gain
+this room by moving the lift holomorphically. The tangential component
+of the displacement shifts the centers of the excursions, so we must
+choose the displacement and locate the centers together. We then vary
+the accuracy of the approximation from arc to arc.
+
+\noindent\textbf{Organization.}
+Section~\ref{sec:columns} relates the two distances, identifies
+\(\partial\mathcal S\) and illustrates \eqref{eq:main}.
+Section~\ref{sec:effective} proves Theorem~\ref{thm:effective}.
+Sections~\ref{sec:covers} and~\ref{sec:rigidity} establish the boundary
+properties of the lifts. We estimate the distribution of cusps in
+Section~\ref{sec:cusps} and prove the lower bound and the assertion on
+subfamilies in Section~\ref{sec:lower}. Sections~\ref{sec:deformation}
+and~\ref{sec:approximation} give the radial construction.
+
+\noindent\textbf{Conventions and notation.}
+We use Euclidean norms, natural logarithms and the spherical
+derivative \(f^\#=|f'|/(1+|f|^2)\). Write \(A\lesssim B\) for
+\(A\le CB\) with \(C\) independent of the varying parameters, and
+\(A\asymp B\) for comparison in both directions.
+
+Solution columns are real in the sense of conjugation symmetry.
+We take winding numbers about zero on counterclockwise circles.
+On \(\T\) we use chordal distance and \(dm(t)=dt/(2\pi)\) at \(e^{it}\).
