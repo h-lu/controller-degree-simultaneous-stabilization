@@ -1,0 +1,17 @@
+name: Palomar full mechanical preflight
+on:
+  push:
+    branches: [palomar-controller-degree-preflight-20261226]
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: h-lu/controller-degree-simultaneous-stabilization
+      commit: 751e4cf7c20fc63f1fd28c79d635e3e68fd326ef
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: cdeg20261226
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"formalization/comparator.json","authorization_relationship":"I am a responsible author or maintainer","project_path":"formalization"}'
