@@ -1,5 +1,9 @@
 # Controller Degree at the Boundary of Simultaneous Stabilization
 
+[![Lean official proof-only verification](https://github.com/h-lu/controller-degree-simultaneous-stabilization/actions/workflows/palomar-preflight.yml/badge.svg?branch=palomar-controller-degree-preflight-20261226)](https://github.com/h-lu/controller-degree-simultaneous-stabilization/actions/runs/51917279342)
+
+**Formalization scope:** Theorems 1.2 and 1.3 passed the official mechanical verification on the [exact historical proof-only commit](https://github.com/h-lu/controller-degree-simultaneous-stabilization/tree/751e4cf7c20fc63f1fd28c79d635e3e68fd326ef/formalization). This is not a claim of main-branch formalization or registry admission. [official run](https://github.com/h-lu/controller-degree-simultaneous-stabilization/actions/runs/51917279342).
+
 **Haibo Lu** · Shanghai Institute of Technology
 
 [Read the paper (PDF, 33 pages)](Controller-Degree.pdf) · [Complete LaTeX and reproducibility archive](Controller-Degree-reproduction.zip) · [Reproduction instructions](reproduction/README.md)
